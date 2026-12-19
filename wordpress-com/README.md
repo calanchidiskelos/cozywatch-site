@@ -6,11 +6,11 @@ The [source ZIP](https://github.com/calanchidiskelos/cozywatch-site/archive/refs
 
 The snapshot excludes form responses, private notification settings, user accounts, credentials, DNS records and email configuration.
 
-## Import all 16 pages
+## Import all 17 pages
 
 1. On a test site, use the [WordPress importer](https://wordpress.org/plugins/wordpress-importer/) or follow the [WordPress.com import guide](https://wordpress.com/support/import/import-a-sites-content/). Select [cozywatch-pages.xml](cozywatch-pages.xml).
 2. Assign the placeholder author `cozywatch-import` to an existing account if prompted. The file sets every page to **Draft**. Check the parent and child pages under Overwatch.
-3. Find the five **Form placeholder** paragraphs. Replace each one with a local form using [forms.json](forms.json). Original form IDs could point to unrelated forms on another site.
+3. Find the six **Form placeholder** paragraphs. Replace each one with a local form using [forms.json](forms.json). The Feedback page and the Support panel on Cozywatch Website share one form. Original form IDs could point to unrelated forms on another site.
 4. Follow the setup steps below for the theme, media, navigation, templates and site settings. The XML contains pages only. Review every draft before publishing.
 
 To export your own edits, update the files under [pages/](pages/) and the metadata in [site.json](site.json). Run `node wordpress-com/export.mjs` from the repository root to regenerate the XML. Run `node wordpress-com/export.mjs --check` to check that the export matches the source.
@@ -70,10 +70,12 @@ Use a separate site while you adapt the files. The IDs in the snapshot belong to
 | Cozywatch support | 8 | `Workshop mode` = Cozywatch, `Workshop version` = 0.8.9 |
 | Cozychaos support | 9 | `Workshop mode` = Cozychaos, `Workshop version` = 1.7.6 |
 | StreamTurn support | 11 | None |
-| Website feedback | 13 | None |
+| Website feedback (Feedback and Cozywatch Website) | 13 | None |
 | Cozy Music Cleaner support | 84 | None |
 
 ## Maintain the downloads
+
+The [Cozywatch Website page](pages/website.html) links directly to the ZIP of the public `main` branch. Its XML button saves the export from that branch. When making your own copy, update the ZIP, XML and source links to your repository. Regenerate the export after editing the pages. Keep the page counts in the website text and both guides in sync with [site.json](site.json).
 
 The public download links work with the blocks and uploaded files. The **Tools → Cozywatch Downloads** dashboard requires the separate private **Cozywatch Downloads 1.0.0** plugin. The plugin manages Cozywatch, Cozychaos and StreamTurn. Without it, you can update the links and release details directly in the page markup.
 

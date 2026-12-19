@@ -1,0 +1,183 @@
+<!-- wp:html -->
+<style>
+.cw-entry-content .st-hero{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;gap:20px;padding:clamp(20px,3vw,32px);border:1px solid var(--cw-line);border-radius:16px;background:radial-gradient(ellipse at 0% 40%,#321a24 0%,transparent 68%),var(--cw-surface);margin:0 auto 30px}
+.st-hero>*{min-width:0;margin:0}
+.st-copy{width:100%;max-width:572px;text-align:center}
+.st-copy .st-platform{display:flex;align-items:center;justify-content:center;gap:.8em;margin:0 0 15px;color:var(--cw-gold-light);font:600 .72rem/1.45 var(--cw-sans);text-transform:uppercase;letter-spacing:.13em}
+.st-platform:before,.st-platform:after{content:"";height:1px;width:26px;background:var(--cw-gold);opacity:.62}
+.cw-entry-content .st-copy h2{color:#f3e6ce;margin:0 auto 14px;max-width:100%;line-height:1.18;font-family:var(--cw-serif);font-size:clamp(1.7rem,3vw,2.1rem);text-wrap:balance}
+.st-copy p{line-height:1.6;text-wrap:pretty}
+.st-copy a.cw-button{display:inline-flex;min-height:48px;min-width:min(100%,235px);font-size:.94rem;margin:5px auto 0;color:#fff;box-sizing:border-box}
+.st-copy .st-meta{font-size:.82rem;color:#cbbcc3;margin:10px auto 0}
+.st-meta a{color:var(--cw-gold-light);text-underline-offset:.2em}
+.st-hero a:focus-visible,.st-panel summary:focus-visible{outline:2px solid var(--cw-gold-light);outline-offset:4px}
+.st-panel{scroll-margin-top:7rem;overflow-wrap:anywhere}
+.st-panel p{text-align:center;text-wrap:pretty;max-width:66ch;margin-inline:auto}
+.st-panel ol{max-width:70ch;margin-inline:auto;text-align:start}
+.st-panel p:last-child{margin-bottom:0}
+.st-panel .cw-button:focus-visible{outline:2px solid var(--cw-gold-light);outline-offset:4px}
+.st-copy a.cw-button:hover,.st-panel a.cw-button:hover{color:#170f14}
+.st-panel[open]{padding-bottom:20px!important}
+.st-panel p,.st-panel li{line-height:1.62}
+.st-panel ol{padding-inline-start:1.5rem;margin-block:0}
+.st-panel li+li{margin-block-start:10px}
+.st-panel code{white-space:pre-wrap;overflow-wrap:anywhere}
+.st-panel .cw-xml-message:empty{display:none}
+.st-panel .cw-form{padding:0;border:0}
+.st-panel .cw-form :is(input,textarea,select){text-align:start}
+@media(max-width:740px){.cw-entry-content .st-hero{grid-template-columns:minmax(0,1fr);gap:22px;padding:22px 18px}.st-hero .st-copy{max-width:440px;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.st-hero a.cw-button{transform:none;transition:none}}
+.st-panel p[id]{scroll-margin-top:155px}
+#website-support {scroll-margin-top:9rem}
+#workshop-support .wp-block-jetpack-contact-form > .wp-block-jetpack-button {margin-inline:auto;max-width:100%;text-align:center}
+</style>
+<!-- /wp:html -->
+
+<!-- wp:group {"className":"st-hero","layout":{"type":"default"}} -->
+<div class="wp-block-group st-hero"><!-- wp:group {"className":"st-copy","layout":{"type":"default"}} -->
+<div class="wp-block-group st-copy"><!-- wp:paragraph {"className":"st-platform"} -->
+<p class="st-platform">WordPress</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Make your own version of Cozywatch</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Start with a single page or rebuild the whole site. The ZIP includes editable WordPress blocks, templates, styles and a page export.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<a class="cw-button" href="https://codeload.github.com/calanchidiskelos/cozywatch-site/zip/refs/heads/main" download="cozywatch-site-main.zip">Download website</a>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"st-meta"} -->
+<p class="st-meta">ZIP · No account required &nbsp;·&nbsp; <a href="#website-setup">Installation guide</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:details {"className":"st-panel","anchor":"website-contents"} -->
+<details class="wp-block-details st-panel" id="website-contents"><summary>What’s included</summary>
+
+<!-- wp:paragraph -->
+<p>You get all 17 pages in English, the header and footer, two templates, the main menu, the site’s styles and images, and both Workshop scripts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The ZIP also includes the field definitions for five Jetpack forms, a setup guide and tools to check the files and regenerate the XML.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The theme, plugins and app installers are separate. The export contains no user accounts or form responses.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details {"className":"st-panel","anchor":"website-installation"} -->
+<details class="wp-block-details st-panel" id="website-installation"><summary>Installation guide</summary>
+
+<!-- wp:paragraph {"anchor":"website-setup"} -->
+<p id="website-setup">Use a test site so you can review the imported drafts before publishing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Extract the ZIP and open the <code>wordpress-com</code> folder. Activate the <strong>Ipsum</strong> theme and <strong>Jetpack Forms</strong>.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Open the WordPress importer and choose <code>cozywatch-pages.xml</code>. Assign the drafts to an existing author if prompted.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Upload the images and Workshop files. Recreate the forms from <code>forms.json</code> and replace the placeholders in the drafts.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Use the included <code>README.md</code> to apply the styles, menu and templates. Set the home page and update the links, contact details and privacy text for your site.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Preview the pages, downloads and forms on desktop and mobile before publishing.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list --></details>
+<!-- /wp:details -->
+
+<!-- wp:details {"className":"st-panel","anchor":"website-export"} -->
+<details class="wp-block-details st-panel" id="website-export"><summary>WordPress export</summary>
+
+<!-- wp:paragraph -->
+<p>Already have a WordPress site? Download the XML on its own to import the 17 pages as drafts. The same file is in the ZIP.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Replace the six form placeholders with your own forms. Set up media, styles, templates and navigation separately.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<p><a id="cw-website-xml" class="cw-button" href="https://raw.githubusercontent.com/calanchidiskelos/cozywatch-site/main/wordpress-com/cozywatch-pages.xml" download="cozywatch-pages.xml">Download WordPress XML</a></p>
+<p class="cw-muted cw-xml-message" role="status" id="cw-xml-status"></p>
+<script>
+(function () {
+  const button = document.getElementById('cw-website-xml');
+  const message = document.getElementById('cw-xml-status');
+  if (!button || !message || !window.fetch) return;
+  button.addEventListener('click', async function (event) {
+    event.preventDefault();
+    if (button.hasAttribute('aria-busy')) return;
+    button.setAttribute('aria-busy', 'true');
+    message.textContent = 'Preparing the XML file…';
+    try {
+      const response = await fetch(button.href, {credentials: 'omit', signal: AbortSignal.timeout(30000)});
+      if (!response.ok) throw new Error('Download unavailable');
+      const text = await response.text();
+      if (!text.includes('xmlns:wp="http://wordpress.org/export/1.2/"')) throw new Error('Unexpected file');
+      const href = URL.createObjectURL(new Blob([text], {type: 'application/xml'}));
+      const link = document.createElement('a');
+      link.href = href;
+      link.download = 'cozywatch-pages.xml';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(function () { URL.revokeObjectURL(href); }, 60000);
+      message.textContent = '';
+    } catch {
+      message.textContent = 'The XML download is unavailable. Download the ZIP above and open the wordpress-com folder for the same file.';
+    } finally {
+      button.removeAttribute('aria-busy');
+    }
+  });
+})();
+</script>
+<!-- /wp:html --></details>
+<!-- /wp:details -->
+
+<!-- wp:details {"className":"st-panel","anchor":"website-license"} -->
+<details class="wp-block-details st-panel" id="website-license"><summary>License and permissions</summary>
+
+<!-- wp:paragraph -->
+<p>You can copy, export, change and republish the original Cozywatch content for free, including for commercial use. Credit is optional.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The original site code and export tools use the BSD Zero Clause license (0BSD). Third-party materials and the two apps keep their own terms. See <a href="/copyright/">Copyright</a> for details.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details {"className":"st-panel","anchor":"website-source"} -->
+<details class="wp-block-details st-panel" id="website-source"><summary>Source code</summary>
+
+<!-- wp:paragraph -->
+<p>To browse individual files or fork the project, <a href="https://github.com/calanchidiskelos/cozywatch-site" target="_blank" rel="noopener noreferrer">view the source on GitHub<span class="screen-reader-text"> (opens in a new tab)</span></a>. The ZIP above downloads the latest version from the <code>main</code> branch.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details {"className":"st-panel","anchor":"workshop-support"} -->
+<details class="wp-block-details st-panel" id="workshop-support"><summary>Support</summary>
+
+<!-- wp:paragraph {"anchor":"website-support"} -->
+<p id="website-support">Having trouble downloading or importing the website? Tell us which step failed and what you saw. Remove private details from any error messages.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:jetpack/contact-form {"ref":13} /--></details>
+<!-- /wp:details -->

@@ -30,14 +30,17 @@ function verify(read, hash, byteLength, assets) {
   const bodies = new Map();
   const usedForms = new Set();
   const supportForms = new Map();
+  const formRefs = body => Array.from(
+    body.matchAll(/<!--\s+wp:jetpack\/contact-form\s+(\{.*?\})\s+\/-->/g),
+    m => JSON.parse(m[1]).ref
+  );
   for (const page of site.pages) {
     const parent = page.parent ? byId(page.parent)?.path : '/';
     if (page.path !== '/') check(page.path === parent + page.slug + '/', 'Unexpected permalink ' + page.slug);
     const body = read(page.file);
     check(body.startsWith('<!-- wp:'), page.file + ' has no blocks');
     bodies.set(page.path, body);
-    for (const m of body.matchAll(/<!-- wp:jetpack\/contact-form (\{.*?\}) \/-->/g)) {
-      const id = JSON.parse(m[1]).ref;
+    for (const id of formRefs(body)) {
       check(forms.some(f => f.id === id && f.fields.length), 'Missing form ' + id);
       usedForms.add(id);
       supportForms.set(page.id, id);
@@ -95,6 +98,21 @@ function verify(read, hash, byteLength, assets) {
     check(byteLength(code) === mode.bytes && hash(code) === mode.sha256, 'Embedded script differs from ' + mode.file);
   }
   check(bodies.get('/chrome-extensions/').includes('url=' + site.origin + '/app/'), 'Old URL mismatch');
+  // The website ZIP follows main directly. Unlike the app packages it has no fixed media ID or hash.
+  const website = bodies.get('/website/');
+  check(website && bodies.get('/app/')?.includes('href="/website/"'), 'Missing Cozywatch Website page or app card');
+  const repository = 'calanchidiskelos/cozywatch-site';
+  const zip = 'https://codeload.github.com/' + repository + '/zip/refs/heads/main';
+  const anchors = website.match(/<a\b[^>]*>/gi) || [];
+  const download = anchors.find(a => a.includes('href="' + zip + '"'));
+  check(download && /\sdownload(?:\s|=|>)/i.test(download) &&
+    (!/\starget\s*=/i.test(download) || /\starget\s*=\s*["']_self["']/i.test(download)),
+    'Website ZIP must download directly in the current tab');
+  check(anchors.some(a => a.includes('href="https://github.com/' + repository + '"')), 'Missing website source link');
+  const support = website.match(/<details\b[^>]*>\s*<summary\b[^>]*>\s*Support\s*<\/summary>([\s\S]*?)<\/details>/i);
+  const feedback = supportForms.get(pages.get('/feedback/')?.id);
+  check(feedback !== undefined && support && formRefs(support[1]).includes(feedback),
+    'Website Support must use the Feedback form');
   const appSlugs = new Set(['streamturn', 'cozymusiccleaner']);
   for (const entry of assets) {
     if (entry.origin === 'wordpress-download') {

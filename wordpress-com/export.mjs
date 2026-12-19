@@ -13,6 +13,7 @@ const site = JSON.parse(read('site.json'));
 const forms = JSON.parse(read('forms.json'));
 const formNames = new Map(forms.map(form => [form.id, form.title]));
 const usedForms = new Set();
+let placeholderCount = 0;
 const pages = new Map(site.pages.map(page => [page.id, page]));
 const output = 'cozywatch-pages.xml';
 
@@ -32,6 +33,7 @@ function draftContent(page) {
     const title = formNames.get(ref);
     if (!title) throw new Error('Unknown Jetpack form in ' + page.file);
     usedForms.add(ref);
+    placeholderCount++;
     // A site-local Jetpack ID could point to a different form on the destination.
     return '<!-- wp:paragraph -->\n<p><strong>Form placeholder</strong> — ' + escape(title)
       + ' (original ID ' + ref + '). Replace this paragraph with your own Jetpack form.</p>\n<!-- /wp:paragraph -->';
@@ -121,4 +123,5 @@ if (args[0] === '--check') {
 } else {
   writeFileSync(file(output), xml);
 }
-console.log(args.length ? 'Verified' : 'Wrote', output, '—', items.length, 'draft pages and', usedForms.size, 'form placeholders.');
+console.log(args.length ? 'Verified' : 'Wrote', output, '—', items.length, 'draft pages and',
+  placeholderCount, 'form placeholders for', usedForms.size, 'unique forms.');

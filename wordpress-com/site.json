@@ -226,8 +226,8 @@
       "menu_order": 0,
       "template": "",
       "comment_status": "closed",
-      "modified": "2026-12-16T21:04:06",
-      "excerpt": "Download Cozy Music Cleaner for Windows or StreamTurn for Linux. Find setup guides, release details and support for each app.",
+      "modified": "2026-12-19T12:15:15",
+      "excerpt": "Download StreamTurn for Linux, Cozy Music Cleaner for Windows or the Cozywatch Website source for WordPress. Find setup guides and support.",
       "file": "pages/app.html"
     },
     {
@@ -242,6 +242,19 @@
       "modified": "2026-12-16T21:06:40",
       "excerpt": "Download Cozy Music Cleaner for Windows. Compare duplicate music files, listen to matches and choose which copies to keep. Includes a guide and support.",
       "file": "pages/cozymusiccleaner.html"
+    },
+    {
+      "id": 110,
+      "slug": "website",
+      "title": "Cozywatch Website",
+      "path": "/website/",
+      "parent": 0,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-19T12:15:08",
+      "excerpt": "Download the Cozywatch Website ZIP or import the pages as WordPress drafts. Get the editable blocks, templates, styles and setup guide.",
+      "file": "pages/website.html"
     }
   ]
 }
