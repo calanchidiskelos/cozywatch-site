@@ -8,7 +8,7 @@
     <title>Cozywatch</title>
     <link>https://cozywatch.org</link>
     <description>Games, music, and a little room to unwind.</description>
-    <pubDate>Sat, 19 Dec 2026 12:23:45 +0000</pubDate>
+    <pubDate>Sat, 19 Dec 2026 12:42:48 +0000</pubDate>
     <language>en-US</language>
     <wp:wxr_version>1.2</wp:wxr_version>
     <wp:base_site_url>https://cozywatch.org</wp:base_site_url>
@@ -7978,7 +7978,7 @@ bash install.sh</code></pre>
     <item>
       <title><![CDATA[Cozywatch Website]]></title>
       <link>https://cozywatch.org/website/</link>
-      <pubDate>Sat, 19 Dec 2026 12:23:45 +0000</pubDate>
+      <pubDate>Sat, 19 Dec 2026 12:42:48 +0000</pubDate>
       <dc:creator>cozywatch-import</dc:creator>
       <guid isPermaLink="false">https://cozywatch.org/?page_id=110</guid>
       <description></description>
@@ -8037,7 +8037,7 @@ bash install.sh</code></pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Start with a single page or rebuild the whole site. The ZIP includes editable WordPress blocks, templates, styles and a page export.</p>
+<p>Rebuild Cozywatch with all 17 pages, editable WordPress blocks, templates, styles and both desktop apps.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:html -->
@@ -8045,7 +8045,7 @@ bash install.sh</code></pre>
 <!-- /wp:html -->
 
 <!-- wp:paragraph {"className":"st-meta"} -->
-<p class="st-meta"><a href="#website-xml">View XML</a> &nbsp;·&nbsp; <a href="#website-setup">Installation guide</a></p>
+<p class="st-meta">16 MB · <a href="#website-xml">View XML</a> · <a href="#website-setup">Installation guide</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
@@ -8055,7 +8055,7 @@ bash install.sh</code></pre>
 <!-- wp:html -->
 <details id="website-export" class="cw-feature st-panel"><summary>Full WordPress XML</summary>
 <div class="cw-feature-body">
-<p id="website-xml">Import all 17 pages as drafts with the WordPress importer. The ZIP contains the same XML file.</p>
+<p id="website-xml">Import all 17 pages as drafts with the WordPress importer. Download the website ZIP for the same XML file plus the apps, images and scripts.</p>
 <p class="cw-xml-original"><a href="https://cozywatch.org/website/#website-xml">View the original WordPress XML on Cozywatch</a></p>
 <div class="cw-xml-reader" hidden>
 <div class="cw-actions" hidden>
@@ -8102,11 +8102,15 @@ bash install.sh</code></pre>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>The ZIP also includes the field definitions for five Jetpack forms, a setup guide and tools to check the files and regenerate the XML.</p>
+<p>The <code>wordpress-com/downloads/</code> folder includes StreamTurn 1.2.0 for Linux and Cozy Music Cleaner 1.2.1 for Windows. Both come in their original ZIP files.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>The theme, plugins and app installers are separate. The export contains no user accounts or form responses.</p>
+<p>You also get the field definitions for five Jetpack forms, a setup guide and tools to check the files and regenerate the XML.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Install WordPress, the theme and plugins separately. This public copy leaves out the database, user accounts, private settings and form responses.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
@@ -8128,6 +8132,10 @@ bash install.sh</code></pre>
 
 <!-- wp:list-item -->
 <li>Upload the images and Workshop files. Recreate the forms from <code>forms.json</code> and replace the placeholders in the drafts.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>To host the apps yourself, upload both ZIPs from <code>downloads/</code> without unpacking them. Replace the download links on the StreamTurn and Cozy Music Cleaner pages with your own URLs.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -8164,12 +8172,12 @@ bash install.sh</code></pre>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 ]]></content:encoded>
-      <excerpt:encoded><![CDATA[Download the Cozywatch website as a ZIP or view, copy and save the complete WordPress XML to import all 17 pages as drafts.]]></excerpt:encoded>
+      <excerpt:encoded><![CDATA[Download the Cozywatch site ZIP with both desktop apps, editable blocks, templates and styles, or import the 17 pages as drafts using the WordPress XML.]]></excerpt:encoded>
       <wp:post_id>110</wp:post_id>
-      <wp:post_date>2026-12-19 12:23:45</wp:post_date>
-      <wp:post_date_gmt>2026-12-19 12:23:45</wp:post_date_gmt>
-      <wp:post_modified>2026-12-19 12:23:45</wp:post_modified>
-      <wp:post_modified_gmt>2026-12-19 12:23:45</wp:post_modified_gmt>
+      <wp:post_date>2026-12-19 12:42:48</wp:post_date>
+      <wp:post_date_gmt>2026-12-19 12:42:48</wp:post_date_gmt>
+      <wp:post_modified>2026-12-19 12:42:48</wp:post_modified>
+      <wp:post_modified_gmt>2026-12-19 12:42:48</wp:post_modified_gmt>
       <wp:comment_status><![CDATA[closed]]></wp:comment_status>
       <wp:ping_status>closed</wp:ping_status>
       <wp:post_name><![CDATA[website]]></wp:post_name>

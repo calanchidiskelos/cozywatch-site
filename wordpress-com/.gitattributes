@@ -3,6 +3,7 @@ templates/*.html -text
 parts/*.html -text
 navigation/*.html -text
 downloads/*.txt -text
+downloads/*.zip binary
 downloads/cozychaos.txt whitespace=cr-at-eol
 images/* binary
 *.css -text

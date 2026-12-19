@@ -1,3 +1,5 @@
 !images/*.png
 !images/*.jpg
 downloads/*.zip
+!downloads/streamturn-1.2.0-linux-x64.zip
+!downloads/CozyMusicCleaner-1.2.1-English.zip

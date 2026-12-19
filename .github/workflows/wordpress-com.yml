@@ -17,16 +17,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check page content, media, Workshop scripts and forms
+      - name: Check pages, media, Workshop scripts, forms and both bundled apps
         run: node wordpress-com/verify.mjs
       - name: Check the WordPress draft export
         run: node wordpress-com/export.mjs --check
       - name: Check the embedded WordPress XML and download controls
         run: node wordpress-com/website.mjs --check
-      - name: Verify the two app downloads
+      - name: Compare both live app downloads with the bundled packages
         if: github.event_name != 'pull_request'
         run: node wordpress-com/verify.mjs --downloads
-      - name: Package the editable site and draft export
+      - name: Package the editable site, draft export and both apps
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -35,5 +35,4 @@ jobs:
             LICENSE
             README.md
             wordpress-com/
-            !wordpress-com/downloads/*.zip
           if-no-files-found: error

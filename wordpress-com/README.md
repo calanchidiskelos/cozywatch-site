@@ -2,9 +2,9 @@
 
 This directory contains the public block source for [Cozywatch](https://cozywatch.org/) as of 19 December 2026. You can copy individual pages, adapt the layout or rebuild the site on a separate WordPress installation.
 
-The [source ZIP](https://github.com/calanchidiskelos/cozywatch-site/archive/refs/heads/main.zip) includes the page export and editable WordPress block files. Extract the ZIP before importing. WordPress needs the XML file inside it.
+The [site ZIP](https://github.com/calanchidiskelos/cozywatch-site/archive/refs/heads/main.zip) includes the page export, editable WordPress blocks, media, scripts and both desktop app packages. Extract the outer ZIP before importing. WordPress needs the XML file inside it.
 
-The snapshot excludes form responses, private notification settings, user accounts, credentials, DNS records and email configuration.
+This public snapshot is designed for rebuilding the site. Install WordPress, the theme and plugins separately. The snapshot excludes the database, form responses, private notification settings, user accounts, credentials, DNS records and email configuration.
 
 ## Import all 17 pages
 
@@ -15,7 +15,7 @@ The snapshot excludes form responses, private notification settings, user accoun
 
 To export your own edits, update the files under [pages/](pages/) and the metadata in [site.json](site.json). Run `node wordpress-com/export.mjs` from the repository root to regenerate the XML. Run `node wordpress-com/export.mjs --check` to check that the export matches the source.
 
-## Make a portable copy
+## Verify the portable copy
 
 Use Node.js 22 or later. Run these commands from the repository root.
 
@@ -24,18 +24,18 @@ node wordpress-com/verify.mjs
 node wordpress-com/verify.mjs --downloads
 ```
 
-The first command works offline. It checks the pages, menu, internal links and anchors, form references, images and Workshop scripts. It also checks any app ZIPs already present.
+The first command works offline. It checks the pages, menu, internal links and anchors, form references, images, Workshop scripts and both required app ZIPs.
 
-The second command fetches missing app ZIPs from WordPress. It checks the file size, ZIP signature and SHA-256 hash before writing each file to [`downloads/`](downloads/). It leaves existing files in place. Neither command runs the apps or submits forms.
+The optional second command also compares both live WordPress downloads to the same file sizes, ZIP signatures and SHA-256 hashes. It restores a missing app archive to [`downloads/`](downloads/) only after verification and leaves existing files in place. Neither command runs the apps or submits forms.
 
 | App | WordPress download | Bytes |
 | --- | --- | ---: |
 | [StreamTurn](https://cozywatch.org/streamturn/) | `streamturn-1.2.0-linux-x64.zip` | 219,655 |
 | [Cozy Music Cleaner](https://cozywatch.org/cozymusiccleaner/) | `CozyMusicCleaner-1.2.1-English.zip` | 15,212,984 |
 
-After verification, copy or archive this entire directory, including `downloads/`. Git excludes the app ZIPs, so downloading the repository alone gives you the site source without those two packages. Keep a verified copy of both before retiring the original site. Preserve the filenames and capitalization listed in [`media.json`](media.json).
+Keep both archives intact in `downloads/`. To serve them independently, upload each ZIP to your own host and replace the download URL on the corresponding imported page. Keep the filenames and capitalization listed in [`media.json`](media.json). Preserve the app licenses and third-party notices inside each ZIP.
 
-The [GitHub Actions workflow](https://github.com/calanchidiskelos/cozywatch-site/actions/workflows/wordpress-com.yml) checks the source files and XML on pull requests. Pushes to `main` and manual runs also verify the two app downloads. The `cozywatch-wordpress-com` artifact contains the site source, documentation and export. The app binaries stay separate.
+The [GitHub Actions workflow](https://github.com/calanchidiskelos/cozywatch-site/actions/workflows/wordpress-com.yml) checks the source, XML and both bundled apps on pull requests. Pushes to `main` and manual runs also verify the two live downloads. The `cozywatch-wordpress-com` artifact includes the site source, documentation, export and both app archives.
 
 ## Find the source files
 
@@ -47,7 +47,7 @@ The [GitHub Actions workflow](https://github.com/calanchidiskelos/cozywatch-site
 | [templates/](templates/), [parts/](parts/) and [navigation/](navigation/) | Front page and page templates, header, footer and main menu |
 | [forms.json](forms.json) | Fields, choices and hidden values for the five Jetpack forms |
 | [media.json](media.json) and [images/](images/) | Media URLs, file paths, sizes and SHA-256 hashes, plus the site icon, social preview and StreamTurn screenshot |
-| [workshop.json](workshop.json) and [downloads/](downloads/) | Workshop versions, release dates, import codes, form IDs, line endings and script files |
+| [workshop.json](workshop.json) and [downloads/](downloads/) | Workshop versions, release dates, import codes, form IDs, line endings, script files and the two app ZIPs |
 
 ## Rebuild on a test site
 
@@ -80,13 +80,15 @@ Use a separate site while you adapt the files. The IDs in the snapshot belong to
 The [Website template](pages/website.html) links to the original Cozywatch page until you add your own files. To avoid nesting the site inside its own export, only the published page contains the full XML and the final ZIP link. The Workshop-style panel displays the XML as read-only text. Copy and download both use the same text.
 
 1. Update the source pages, page counts and [site metadata](site.json). Run `node wordpress-com/export.mjs`, `node wordpress-com/verify.mjs` and `node wordpress-com/website.mjs --check` from the repository root.
-2. Package only the public source files, including the new XML. For example, after committing your edits, run `git archive --format=zip --prefix=cozywatch-site/ --output=../cozywatch-site.zip HEAD`. Check the archive before publishing it.
-3. Run `node wordpress-com/website.mjs ../cozywatch-site.zip > ../website-live.html` in a UTF-8 shell to embed both files. If you host the ZIP in your own site's media library, pass its direct HTTPS URL instead of a file path. Set the site origin in the manifest first.
+2. Package the public site, including the new XML and both app ZIPs. After committing your edits, run `git archive --format=zip --prefix=cozywatch-site/ --output=../cozywatch-site.zip HEAD`. Extract the result to a clean directory and run the offline checks there.
+3. Upload the site ZIP to your own WordPress Media Library. Set your site origin in the manifest before generating the export. In a UTF-8 shell, run `node wordpress-com/website.mjs "https://your-site.example/path/site.zip" > ../website-live.html` with the actual public URL of the upload. This keeps the app files out of the page itself.
 4. Paste the generated blocks into the WordPress code editor for the Website page. Replace the original support form with your own. Test the ZIP and XML downloads and compare the copied text to the XML in the archive. Keep the generated HTML outside the repository. Never paste it into the source template.
 
 Repeat these steps whenever publishing a new snapshot. A repository push alone does not change the files served by WordPress.
 
 ### Update Workshop and app files
+
+When replacing an app package, update its filename in [the ZIP allowlist](.gitignore), commit the verified new file in `downloads/` and remove the superseded package from the current snapshot. Update [media.json](media.json), the app page, the Website page, both guides and the XML before rebuilding the site ZIP.
 
 The public download links work with the blocks and uploaded files. The **Tools → Cozywatch Downloads** dashboard requires the separate private **Cozywatch Downloads 1.0.0** plugin. The plugin manages Cozywatch, Cozychaos and StreamTurn. Without it, you can update the links and release details directly in the page markup.
 

@@ -117,6 +117,7 @@ function verify(read, hash, byteLength, assets) {
       const page = byId(entry.page_id);
       check(page && appSlugs.delete(page.slug) && entry.mime_type === 'application/zip', 'Unexpected app: ' + entry.file);
       const app = bodies.get(page.path);
+      check(website.includes(page.title + ' ' + entry.version), 'Update the bundled app version for ' + page.slug);
       const filename = page.slug === 'streamturn' ? 'streamturn-' + entry.version + '-linux-x64.zip'
         : 'CozyMusicCleaner-' + entry.version + '-English.zip';
       check(/^\d+\.\d+\.\d+$/.test(entry.version) && entry.file === 'downloads/' + filename &&
@@ -139,26 +140,28 @@ function verify(read, hash, byteLength, assets) {
 const assets = JSON.parse(read('media.json'));
 console.log('Snapshot:', verify(read, sha256, Buffer.byteLength, assets));
 
-const includeDownloads = process.argv.includes('--downloads');
+const checkLive = process.argv.includes('--downloads');
 for (const asset of assets) {
   if (asset.origin !== 'wordpress-download') continue;
   const url = new URL(asset.url);
   const filename = url.pathname.split('/').pop();
   const present = existsSync(location(asset.file));
-  if (!present && !includeDownloads) {
-    console.log('Offline: skipped', filename, '— use --downloads to fetch and verify it.');
-    continue;
+  function verifyZip(bytes) {
+    if (bytes.length !== asset.bytes || sha256(bytes) !== asset.sha256 ||
+      bytes.readUInt32LE(0) !== 0x04034b50) throw new Error('Invalid archive: ' + filename);
   }
-  let bytes;
   if (present) {
-    bytes = read(asset.file, true);
-  } else {
-    const response = await fetch(url, {redirect: 'error', signal: AbortSignal.timeout(60000)});
-    if (!response.ok) throw new Error('Download failed: HTTP ' + response.status);
-    bytes = Buffer.from(await response.arrayBuffer());
+    verifyZip(read(asset.file, true));
+    console.log('Verified bundled app:', filename, asset.bytes, asset.sha256);
+  } else if (!checkLive) {
+    throw new Error('Missing bundled app: ' + filename + '. Restore it with --downloads before packaging.');
   }
-  if (bytes.length !== asset.bytes || sha256(bytes) !== asset.sha256 ||
-      bytes.subarray(0, 4).toString('hex') !== '504b0304') throw new Error('Invalid archive: ' + filename);
-  if (!present) writeFileSync(location(asset.file), bytes, {flag: 'wx'});
-  console.log('Verified:', filename, bytes.length, sha256(bytes));
+  if (checkLive) {
+    const response = await fetch(url, {redirect: 'error', signal: AbortSignal.timeout(180000)});
+    if (!response.ok) throw new Error('Download failed: HTTP ' + response.status);
+    const bytes = Buffer.from(await response.arrayBuffer());
+    verifyZip(bytes);
+    if (!present) writeFileSync(location(asset.file), bytes, {flag: 'wx'});
+    console.log(present ? 'Verified live app:' : 'Restored verified app:', filename);
+  }
 }

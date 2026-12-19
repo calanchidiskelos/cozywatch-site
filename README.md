@@ -2,7 +2,7 @@
 
 This repository contains the WordPress block source for [cozywatch.org](https://cozywatch.org/). The 19 December 2026 snapshot includes all 17 published pages in English, the templates and styles for the **Ipsum** block theme, the main menu, images, two Workshop scripts and the field definitions for five Jetpack forms.
 
-**[Download the source ZIP](https://github.com/calanchidiskelos/cozywatch-site/archive/refs/heads/main.zip)** · **[WordPress XML](wordpress-com/cozywatch-pages.xml)** · **[Setup guide](wordpress-com/README.md)**
+**[Download the site and both apps](https://github.com/calanchidiskelos/cozywatch-site/archive/refs/heads/main.zip)** · **[WordPress XML](wordpress-com/cozywatch-pages.xml)** · **[Setup guide](wordpress-com/README.md)**
 
 ## Copy and customize the site
 
@@ -10,13 +10,17 @@ This repository contains the WordPress block source for [cozywatch.org](https://
 2. To import the 17 pages as drafts, open the WordPress importer on a test site and select `wordpress-com/cozywatch-pages.xml`. For one page, copy its [block markup](wordpress-com/pages/) into the WordPress code editor.
 3. Use the [setup guide](wordpress-com/README.md) to connect media, templates, styles and navigation. Replace the six form placeholders with your own forms. Feedback and Cozywatch Website share one form. Review the links, contact details and privacy text before publishing.
 
-The app ZIPs are hosted separately. To check the files in the repository, run the following command from its root with Node.js 22 or later.
+Both original app ZIPs are in [wordpress-com/downloads/](wordpress-com/downloads/). To host them yourself, upload the two archives intact and update the links on both app pages. Importing the XML alone creates page drafts and leaves the downloads on their original host.
+
+This public package is a portable copy of the site content. It excludes the database, user accounts, credentials, private settings and form submissions. Install WordPress, the theme and plugins separately.
+
+To check the files offline, run the following command from the repository root with Node.js 22 or later.
 
 ```sh
 node wordpress-com/verify.mjs
 ```
 
-After editing the pages, run `node wordpress-com/export.mjs` to regenerate the XML. To include both app ZIPs in your local copy, run `node wordpress-com/verify.mjs --downloads`. This checks the file sizes and SHA-256 hashes without running the apps or submitting forms.
+After editing the pages, run `node wordpress-com/export.mjs` to regenerate the XML. To compare the bundled ZIPs with the live downloads, run `node wordpress-com/verify.mjs --downloads`. This checks sizes and SHA-256 hashes without running the apps or submitting forms.
 
 ## Permission to reuse
 
