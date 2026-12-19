@@ -1,0 +1,1158 @@
+variables
+{
+	global:
+		0: Ready
+		1: Restarting
+		2: RoundClosed
+		3: Center
+		4: Players
+		5: Humans
+		6: Actor
+		7: ActorIndex
+		8: DeathCount
+		9: FinalsCount
+		10: NewLife
+		11: RoundEnds
+		12: RestartAt
+		13: ClockSeen
+		14: ClockBeat
+		15: RosterBeat
+		16: RoundSeconds
+		17: ClockText
+		18: ServerStats
+		19: ServerHudId
+		20: ServerHudActive
+		21: ScoreDelta
+		22: ScoreResetAt
+		23: BalanceAt
+		24: RosterDelta
+		25: BonusOne
+		26: BonusTwo
+		27: PadGroup
+		28: PadOccupants
+		29: PadScanAt
+		30: PadFlashAfter
+		31: EventKind
+		32: EventEnds
+		33: EventSeconds
+		34: NextEvent
+		35: EventTitles
+		36: EventLengths
+		37: EventPalette
+		38: EventColor
+		39: EventTargets
+		40: HarmonyBoosted
+		41: HarmonyIncomingID
+		42: HarmonyOutgoingID
+		43: JumperContacts
+		44: JumperGrounded
+		45: JumperLaunch
+		46: ArenaSlots
+		47: ArenaHeroes
+		48: ArenaNames
+		49: ArenaBots
+		50: ArenaClaimUntil
+		51: ArenaRetry
+		52: ArenaDirty
+		53: ArenaCursor
+		54: ArenaPassStart
+		55: ArenaStep
+		56: ArenaKey
+		57: ArenaIndex
+		58: ArenaTeam
+		59: ArenaUnit
+		60: ArenaOccupants
+		61: ArenaFound
+		62: ArenaCreated
+		63: ArenaBefore
+		64: ArenaSpawns
+		65: ArenaSpawn
+		66: ArenaMissingHP
+		67: Fighter
+		68: FightCursor
+		69: FightTargets
+		70: FightDistance
+		71: FightApproach
+		72: FightSwing
+		73: FightFirst
+		74: FightSecond
+		75: FightCanCast
+		76: FightRetarget
+		77: FightEngage
+		78: FightUltRange
+		79: FightUltNow
+		80: FightEnemyTeam
+		81: FightWake
+		82: Boss
+		83: BossPhase
+		84: Summoner
+		85: LastSummoner
+		86: LeadPoints
+		87: BossTeam
+		88: BossTeamColor
+		89: BossSide
+		90: BossDeadline
+		91: BossSeconds
+		92: BossPercent
+		93: BossPosition
+		94: BossSpawnDeaths
+		95: BossDefeated
+		96: BossIcon
+		97: BossAwaiting
+		98: BossClaimUntil
+		99: BossTracked
+		100: RitualSlotTeam
+		101: RitualWitnesses
+		102: RitualBody
+		103: RitualSavedActor
+		104: RitualPrevious
+		105: RitualSide
+		106: RitualEnding
+		107: RitualSeenBeat
+		108: PointsIndex
+		109: PointsPlayer
+		110: PointsTotal
+		111: CandidatesAtCap
+		112: RitualIvory
+		113: RitualCrimson
+
+	player:
+		0: EventSeat
+		1: WasAlive
+		2: SeenDeaths
+		3: SeenFinals
+		4: LifeNumber
+		5: LifeHero
+		6: PadAfter
+		7: DamageTeam
+		8: DamageBonus
+		9: SummonerBuff
+		10: AppliedEvent
+		11: AppliedUntil
+		12: AppliedHero
+		13: AppliedLife
+		14: BurnHealth
+		15: ArenaRole
+		16: ArenaLife
+		17: FightTarget
+		18: FightFocus
+		19: FightWalking
+		20: FightTracking
+		21: FightSwitchAt
+		22: AbilityOneAt
+		23: AbilityTwoAt
+		24: FightLife
+		25: StrikeAt
+		26: UltimateAt
+		27: FightWalkRetryAt
+		28: Points
+		29: KnownElims
+		30: ElimsReady
+		31: BossOwned
+}
+
+rule("Match | Open the Island")
+{
+	event
+	{
+		Ongoing - Global;
+	}
+	conditions
+	{
+		Global.Ready == False;
+		Is True For Any(All Players(All Teams), !Is Dummy Bot(Current Array Element)) == True;
+	}
+	actions
+	{
+		Disable Inspector Recording;
+		Disable Built-In Game Mode Completion;
+		Disable Built-In Game Mode Announcer;
+		Disable Built-In Game Mode Music;
+		Global.Center = Ray Cast Hit Position(Vector(0, 40, 0), Vector(0, -40, 0), Empty Array, Empty Array, False);
+		If(Global.Center == Vector(0, -40, 0));
+			Global.Center = Vector(0, 0, 0);
+		End;
+		Global.Center += Vector(0, 0.100, 0);
+		Global.Players = All Players(All Teams);
+		Global.Humans = Empty Array;
+		Global.RoundEnds = Total Time Elapsed + 1800;
+		Global.ScoreResetAt = Total Time Elapsed + 300;
+		Global.BalanceAt = Total Time Elapsed + 10;
+		Global.ClockText = Custom String("30:00");
+		Global.ArenaSlots = Array(7, 8, 10);
+		Global.ArenaHeroes = Array(Hero(Reinhardt), Hero(Reinhardt), Hero(Vendetta));
+		Global.ArenaNames = Array(Custom String("Hearthguard"), Custom String("Ironbark"), Custom String("Flint"),
+			Custom String("Wisp"), Custom String("Emberblade"), Custom String("Nightfang"));
+		Global.ArenaBots = Array(Null, Null, Null, Null, Null, Null);
+		Global.ArenaClaimUntil = Array(0, 0, 0, 0, 0, 0);
+		Global.ArenaRetry = Array(0, 0, 0, 0, 0, 0);
+		Global.ArenaDirty = True;
+		Global.Boss = Null;
+		Global.Summoner = Null;
+		Global.LastSummoner = Null;
+		Global.BossAwaiting = Array(False, False);
+		Global.BossClaimUntil = Array(0, 0);
+		Global.BossTracked = Array(Null, Null);
+		Global.RitualIvory = Custom Color(255, 243, 217, 255);
+		Global.RitualCrimson = Custom Color(231, 104, 145, 255);
+		Create HUD Text(All Players(All Teams), Null,
+			Custom String("SUMMONING POINTS {0}/30 | GAP {1}", Local Player.Points, Max(0, Global.LeadPoints - Local Player.Points)),
+			Null, Left, 2, Null, Custom Color(255, 227, 160, 255), Null, Visible To and String, Visible Never);
+		Create HUD Text(Entity Exists(Global.LastSummoner) ? All Players(All Teams) : Empty Array, Null,
+			Custom String("LAST SUMMONER | {0}", Global.LastSummoner), Null, Left, 1, Null, Custom Color(255, 212, 235, 255), Null,
+			Visible To and String, Visible Always);
+		Create Progress Bar HUD Text(Global.BossPhase == 3 ? All Players(All Teams) : Empty Array, Global.BossPercent,
+			Custom String("MEGA BOSS | {0}% HP | {1}s LEFT | {2}", Global.BossPercent, Global.BossSeconds, Global.Summoner),
+			Top, 0, Global.RitualCrimson, Global.RitualIvory, Visible To Values and Color, Visible Always);
+		Create Effect(Global.BossPhase == 1 || Global.BossPhase == 2 ? All Players(All Teams) : Empty Array,
+			Light Shaft, Global.RitualCrimson, Global.Center, 3, Visible To);
+		Create In-World Text(Global.BossPhase == 1 || Global.BossPhase == 2 ? All Players(All Teams) : Empty Array,
+			Global.BossPhase == 1 ? Custom String("{0} | MEGA BOSS RISES IN {1}s", Global.Summoner, Global.BossSeconds)
+			: Custom String("{0} | SUMMONING THE MEGA BOSS", Global.Summoner),
+			Global.Center + Vector(0, 3, 0), 2, Clip Against Surfaces, Visible To and String, Global.RitualIvory, Default Visibility);
+		Global.EventTitles = Array(
+			Custom String("CANDLELIGHT / NORMAL PLAY"),
+			Custom String("NIGHTFALL / HACKED"),
+			Custom String("MOONRISE / ZERO GRAVITY"),
+			Custom String("HARMONY / HEALING DEALT & RECEIVED 200%"),
+			Custom String("WILDFIRE / BURNING"),
+			Custom String("AFTERSHOCK / 1000% KNOCKBACK RECEIVED"),
+			Custom String("JUMPER / BOUNCE ON LANDING"));
+		Global.EventLengths = Array(20, 5, 15, 10, 5, 10, 5);
+		Global.EventPalette = Array(
+			Custom Color(255, 239, 211, 255),
+			Custom Color(222, 199, 255, 255), Custom Color(160, 226, 255, 255),
+			Custom Color(145, 247, 214, 255), Custom Color(255, 194, 146, 255),
+			Custom Color(255, 183, 199, 255), Custom Color(221, 246, 145, 255));
+		Global.EventColor = Global.EventPalette[0];
+		Create HUD Text(Global.EventEnds > 0 ? Filtered Array(Global.Humans, Current Array Element.EventSeat == 1) : Empty Array, Null,
+			Custom String("SETLIST | {0} | {1}s", Global.EventTitles[Global.EventKind], Global.EventSeconds), Null,
+			Top, -1, Null, Global.EventColor, Null, Visible To Sort Order String and Color, Visible Always);
+		Set Objective Description(All Players(All Teams), Custom String("Ashen Requiem | 30 eliminations summon a Mega Boss"), Visible To and String);
+		Create HUD Text(All Players(All Teams), Null, Custom String("cozywatch.org"), Null,
+			Right, -2, Null, Custom Color(255, 227, 160, 255), Null, Visible To, Visible Never);
+		Create HUD Text(All Players(All Teams), Null, Global.ClockText, Null,
+			Right, -1, Null, Custom Color(207, 240, 255, 255), Null, Visible To and String, Visible Never);
+		Create Effect(All Players(All Teams), Ring, Global.EventColor, Global.Center, 3, Visible To and Color);
+		Create Effect(All Players(All Teams), Light Shaft, Global.EventColor, Global.Center, 0.25, Visible To and Color);
+		Global.Ready = True;
+	}
+}
+
+rule("Players | Sample roster, lives and score changes")
+{
+	event
+	{
+		Ongoing - Global;
+	}
+	conditions
+	{
+		Global.Ready == True;
+		Global.Restarting == False;
+	}
+	actions
+	{
+		Global.Players = All Players(All Teams);
+		For Global Variable(ActorIndex, 0, Count Of(Global.Players), 1);
+			Global.Actor = Global.Players[Global.ActorIndex];
+			If(Global.Actor.EventSeat == -1);
+				Global.Actor.EventSeat = Custom String("{0}", Global.Actor) == Custom String("[Cozy AI]") ? 2 : 1;
+				Stop Forcing Dummy Bot Name(Global.Actor);
+				If(Global.Actor.EventSeat == 1);
+					Disable Game Mode HUD(Global.Actor);
+					Disable Game Mode In-World UI(Global.Actor);
+					Disable Death Spectate All Players(Global.Actor);
+					Disable Death Spectate Target HUD(Global.Actor);
+					Global.Actor.ElimsReady = True;
+				End;
+			Else If(Global.Actor.EventSeat == 0 && !Is Dummy Bot(Global.Actor) && Is Alive(Global.Actor)
+				&& Has Spawned(Global.Actor) && Hero Of(Global.Actor) != Null);
+				Start Forcing Dummy Bot Name(Global.Actor, Custom String("[Cozy AI]"));
+				Global.Actor.KnownElims = Number Of Eliminations(Global.Actor);
+				Global.Actor.SeenFinals = Number Of Final Blows(Global.Actor);
+				Global.Actor.EventSeat = -1;
+			End;
+			Global.DeathCount = Number Of Deaths(Global.Actor);
+			If(Global.Actor.EventSeat == 1);
+				Global.FinalsCount = Number Of Final Blows(Global.Actor);
+				If(Global.FinalsCount > Global.Actor.SeenFinals && Is Game In Progress);
+					Global.ScoreDelta += (Global.FinalsCount - Global.Actor.SeenFinals) * (Team Of(Global.Actor) == Team 1 ? 1 : -1);
+				End;
+				Global.Actor.SeenFinals = Global.FinalsCount;
+			End;
+			If(Global.DeathCount > Global.Actor.SeenDeaths || (Global.Actor.WasAlive && !Is Alive(Global.Actor)));
+				Global.Actor.WasAlive = False;
+			End;
+			If(Global.Actor.AppliedEvent != 0 && (Global.Actor.EventSeat != 1 || Is Dummy Bot(Global.Actor)
+				|| !Global.Actor.WasAlive || Global.Actor.AppliedEvent != Global.EventKind
+				|| Global.Actor.AppliedUntil != Global.EventEnds));
+				If(Global.Actor.AppliedEvent == 2);
+					Set Gravity(Global.Actor, 100);
+				Else If(Global.Actor.AppliedEvent == 3);
+					Set Healing Dealt(Global.Actor, 100);
+					Set Healing Received(Global.Actor, 100);
+					Modify Global Variable(HarmonyBoosted, Remove From Array By Value, Global.Actor);
+				Else If(Global.Actor.AppliedEvent == 4);
+					Stop All Damage Over Time(Global.Actor);
+					Clear Status(Global.Actor, Burning);
+				Else If(Global.Actor.AppliedEvent == 5);
+					Set Knockback Received(Global.Actor, Global.Actor == Global.Boss || Global.Actor.BossOwned ? 20 : 100);
+				Else If(Global.Actor.AppliedEvent == 1);
+					Clear Status(Global.Actor, Hacked);
+				End;
+				Global.Actor.AppliedEvent = 0;
+				Global.Actor.AppliedUntil = 0;
+			End;
+			If(Global.Actor.SeenDeaths != Global.DeathCount);
+				Global.Actor.SeenDeaths = Global.DeathCount;
+			End;
+			If(Is Alive(Global.Actor) && Has Spawned(Global.Actor) && Hero Of(Global.Actor) != Null);
+				Global.NewLife = !Global.Actor.WasAlive || Global.Actor.LifeHero != Hero Of(Global.Actor);
+				If(Global.NewLife && (Is Dummy Bot(Global.Actor) || Global.Actor.EventSeat > 0));
+					Global.Actor.WasAlive = True;
+					Global.Actor.LifeHero = Hero Of(Global.Actor);
+					Global.Actor.LifeNumber += 1;
+					If(Is Dummy Bot(Global.Actor));
+						If(!Global.Actor.BossOwned && Global.Actor != Global.BossTracked[Team Of(Global.Actor) == Team 1 ? 0 : 1]
+							&& !(Slot Of(Global.Actor) == 9 && Hero Of(Global.Actor) == Hero(Reinhardt)
+							&& Global.BossAwaiting[Team Of(Global.Actor) == Team 1 ? 0 : 1]));
+							Set Damage Dealt(Global.Actor, 20);
+						Else If(Global.Actor.BossOwned && Slot Of(Global.Actor) == 9
+							&& !Entity Exists(Global.BossTracked[Team Of(Global.Actor) == Team 1 ? 0 : 1]));
+							Global.BossTracked[Team Of(Global.Actor) == Team 1 ? 0 : 1] = Global.Actor;
+						End;
+						Global.ArenaDirty = True;
+					Else If(Global.Actor.EventSeat == 2);
+						Set Damage Dealt(Global.Actor, 20);
+					Else;
+						Start Scaling Barriers(Global.Actor, 1.5, False);
+					End;
+				End;
+				If(Global.Actor.EventSeat == 1);
+					If(Global.NewLife || Global.Actor.DamageTeam != Team Of(Global.Actor)
+						|| Global.Actor.DamageBonus != (Team Of(Global.Actor) == Team 1 ? Global.BonusOne : Global.BonusTwo)
+						|| Global.Actor.SummonerBuff != (Global.BossPhase == 3 && Global.Summoner == Global.Actor));
+						Global.Actor.DamageTeam = Team Of(Global.Actor);
+						Global.Actor.DamageBonus = Global.Actor.DamageTeam == Team 1 ? Global.BonusOne : Global.BonusTwo;
+						Global.Actor.SummonerBuff = Global.BossPhase == 3 && Global.Summoner == Global.Actor;
+						Set Damage Dealt(Global.Actor, 100 + Global.Actor.DamageBonus * (Global.Actor.LifeHero == Hero(Widowmaker) ? 1.5 : 1)
+							+ (Global.Actor.SummonerBuff ? (Global.Actor.LifeHero == Hero(Widowmaker) ? 25 : 15) : 0));
+					End;
+				End;
+				If(Global.EventKind != 0 && Global.Actor.EventSeat == 1 && !Is Dummy Bot(Global.Actor)
+					&& Total Time Elapsed < Global.EventEnds && Is Game In Progress && !Global.Restarting);
+					If(Global.Actor.AppliedEvent != Global.EventKind || Global.Actor.AppliedHero != Hero Of(Global.Actor)
+						|| Global.Actor.AppliedLife != Global.Actor.LifeNumber
+						|| (Global.EventKind == 4 && Global.Actor.BurnHealth != Max Health(Global.Actor)));
+						If(Global.Actor.AppliedEvent == 4);
+							Stop All Damage Over Time(Global.Actor);
+						End;
+						Global.Actor.AppliedEvent = Global.EventKind;
+						Global.Actor.AppliedUntil = Global.EventEnds;
+						Global.Actor.AppliedHero = Hero Of(Global.Actor);
+						Global.Actor.AppliedLife = Global.Actor.LifeNumber;
+						If(Global.EventKind == 1);
+							Set Status(Global.Actor, Null, Hacked, Global.EventEnds - Total Time Elapsed);
+						Else If(Global.EventKind == 2);
+							Set Gravity(Global.Actor, 0);
+						Else If(Global.EventKind == 3);
+							Set Healing Dealt(Global.Actor, 200);
+							Set Healing Received(Global.Actor, 200);
+							If(!Array Contains(Global.HarmonyBoosted, Global.Actor));
+								Modify Global Variable(HarmonyBoosted, Append To Array, Global.Actor);
+							End;
+						Else If(Global.EventKind == 4);
+							Global.Actor.BurnHealth = Max Health(Global.Actor);
+							Set Status(Global.Actor, Null, Burning, Global.EventEnds - Total Time Elapsed);
+							Start Damage Over Time(Global.Actor, Null, Global.EventEnds - Total Time Elapsed, 0.100 * Global.Actor.BurnHealth);
+						Else If(Global.EventKind == 5);
+							Set Knockback Received(Global.Actor, 1000);
+						End;
+					End;
+				End;
+			End;
+		End;
+		Global.Humans = Filtered Array(Global.Players, Current Array Element.EventSeat == 1 && !Is Dummy Bot(Current Array Element));
+		If(Global.EventKind == 3 && Total Time Elapsed < Global.EventEnds);
+			Global.HarmonyBoosted = Filtered Array(Global.Humans, Current Array Element.EventSeat == 1 && Current Array Element.AppliedEvent == 3
+				&& Current Array Element.AppliedUntil == Global.EventEnds);
+		End;
+		Global.Actor = Null;
+		If(Global.BossPhase == 3);
+			Global.BossSeconds = Max(0, Round To Integer(Global.BossDeadline - Total Time Elapsed, Up));
+			If(Entity Exists(Global.Boss) && Is Alive(Global.Boss) && Number Of Deaths(Global.Boss) == Global.BossSpawnDeaths);
+				Global.BossPosition = Position Of(Global.Boss);
+				Global.BossPercent = Min(100, Round To Integer(100 * Health(Global.Boss) / Max(1, Max Health(Global.Boss)), Up));
+			Else If(Entity Exists(Global.Boss) && (Is Dead(Global.Boss) || Number Of Deaths(Global.Boss) > Global.BossSpawnDeaths));
+				Global.BossDefeated = True;
+			End;
+		End;
+		Global.ClockBeat = 1 + Round To Integer(Total Time Elapsed, Down);
+		Wait(0.250, Ignore Condition);
+		Loop If Condition Is True;
+	}
+}
+
+rule("Match | Shared one-second clock")
+{
+	event
+	{
+		Ongoing - Global;
+	}
+	conditions
+	{
+		Global.Ready == True;
+		Global.Restarting == False;
+		Global.ClockBeat != Global.ClockSeen;
+	}
+	actions
+	{
+		Global.ClockSeen = Global.ClockBeat;
+		If(Workshop Setting Toggle(Custom String("Server"), Custom String("Show Server Load HUD"), False, 0));
+			Global.ServerStats = Custom String("LOAD {0} | AVG {1} | PEAK {2}", Server Load, Server Load Average, Server Load Peak);
+			If(!Global.ServerHudActive);
+				Create HUD Text(Host Player, Null, Global.ServerStats, Null,
+					Left, 3, Null, Custom Color(187, 232, 247, 255), Null, Visible To and String, Visible Never);
+				Global.ServerHudId = Last Text ID;
+				Global.ServerHudActive = True;
+			End;
+		Else If(Global.ServerHudActive);
+			Destroy HUD Text(Global.ServerHudId);
+			Global.ServerHudActive = False;
+		End;
+		If(!Global.RoundClosed && Total Time Elapsed >= Global.RoundEnds);
+			Global.RoundClosed = True;
+		End;
+		Global.CandidatesAtCap = Empty Array;
+		Global.LeadPoints = 0;
+		For Global Variable(PointsIndex, 0, Count Of(Global.Humans), 1);
+			Global.PointsPlayer = Global.Humans[Global.PointsIndex];
+			If(Entity Exists(Global.PointsPlayer));
+				Global.PointsTotal = Number Of Eliminations(Global.PointsPlayer);
+				If(Global.PointsPlayer.ElimsReady && Is Game In Progress && !Global.RoundClosed && Global.BossPhase == 0
+					&& Global.PointsTotal > Global.PointsPlayer.KnownElims);
+					Global.PointsPlayer.Points = Min(30, Global.PointsPlayer.Points + Global.PointsTotal - Global.PointsPlayer.KnownElims);
+					If(Global.PointsPlayer.Points == 30);
+						Modify Global Variable(CandidatesAtCap, Append To Array, Global.PointsPlayer);
+					End;
+				End;
+				Global.PointsPlayer.KnownElims = Global.PointsTotal;
+				Global.PointsPlayer.ElimsReady = True;
+				Global.LeadPoints = Max(Global.LeadPoints, Global.PointsPlayer.Points);
+			End;
+		End;
+		If(Count Of(Global.CandidatesAtCap) > 0);
+			"Thresholds crossed within the same sample share a fair draw."
+			Global.Summoner = Random Value In Array(Global.CandidatesAtCap);
+			Global.BossTeam = Team Of(Global.Summoner);
+			Global.BossTeamColor = Global.BossTeam == Team 1 ? Color(Team 1) : Color(Team 2);
+			Global.BossSide = Global.BossTeam == Team 1 ? 0 : 1;
+			Global.BossDeadline = Total Time Elapsed + 3;
+			Global.BossSeconds = 3;
+			Global.BossPhase = 1;
+		End;
+		If(Global.RoundClosed && Global.BossPhase == 0);
+			If(Global.RestartAt == 0);
+				Global.RestartAt = Total Time Elapsed + 10;
+			Else If(Total Time Elapsed >= Global.RestartAt);
+				Global.Restarting = True;
+			End;
+		End;
+		Global.RoundSeconds = Max(0, Round To Integer((Global.RestartAt > 0 ? Global.RestartAt : Global.RoundEnds) - Total Time Elapsed, Up));
+		Global.ClockText = Custom String("{0}:{1}", String Slice(Custom String("{0}", 100 + Round To Integer(Global.RoundSeconds / 60, Down)), 1, 2),
+			String Slice(Custom String("{0}", 100 + Global.RoundSeconds % 60), 1, 2));
+		If(Total Time Elapsed >= Global.BalanceAt);
+			Global.BalanceAt = Total Time Elapsed + 10;
+			If(Total Time Elapsed >= Global.ScoreResetAt);
+				Global.ScoreDelta = 0;
+				Global.ScoreResetAt += 300;
+			End;
+			Global.RosterDelta = Count Of(Filtered Array(Global.Humans, Team Of(Current Array Element) == Team 1))
+				- Count Of(Filtered Array(Global.Humans, Team Of(Current Array Element) == Team 2));
+			Global.BonusOne = Global.ScoreDelta > 0 ? 0 : Min(20, (Global.ScoreDelta <= -6 ? Min(15, -1.5 * Global.ScoreDelta) : 0)
+				+ Min(10, Max(0, -5 * Global.RosterDelta)));
+			Global.BonusTwo = Global.ScoreDelta < 0 ? 0 : Min(20, (Global.ScoreDelta >= 6 ? Min(15, 1.5 * Global.ScoreDelta) : 0)
+				+ Min(10, Max(0, 5 * Global.RosterDelta)));
+		End;
+	}
+}
+
+rule("Arena | Reconcile reserved slots")
+{
+	event
+	{
+		Ongoing - Global;
+	}
+	conditions
+	{
+		Global.Ready == True;
+		Global.Restarting == False;
+		Is Game In Progress == True;
+		Count Of(Global.Players) > 0;
+		Global.ClockBeat != Global.RosterBeat;
+	}
+	actions
+	{
+		Global.RosterBeat = Global.ClockBeat;
+		If(Global.ArenaDirty || !Is True For All(Global.ArenaBots, Entity Exists(Current Array Element)
+			&& Team Of(Current Array Element) == (Current Array Index % 2 == 0 ? Team 1 : Team 2)
+			&& Slot Of(Current Array Element) == Global.ArenaSlots[Round To Integer(Current Array Index / 2, Down)]
+			&& (Hero Of(Current Array Element) == Null || Hero Of(Current Array Element) == Global.ArenaHeroes[Round To Integer(Current Array Index / 2, Down)])
+			&& (!Has Spawned(Current Array Element) || !Is Alive(Current Array Element) || Current Array Element.ArenaLife == Current Array Element.LifeNumber)));
+			Global.ArenaPassStart = Global.ArenaCursor;
+			Global.ArenaCreated = False;
+			For Global Variable(ArenaStep, 0, 6, 1);
+				Global.ArenaKey = (Global.ArenaPassStart + Global.ArenaStep) % 6;
+				Global.ArenaIndex = Round To Integer(Global.ArenaKey / 2, Down);
+				Global.ArenaTeam = Global.ArenaKey % 2 == 0 ? Team 1 : Team 2;
+				Global.ArenaUnit = Global.ArenaBots[Global.ArenaKey];
+				If(Entity Exists(Global.ArenaUnit) && (Team Of(Global.ArenaUnit) != Global.ArenaTeam || Slot Of(Global.ArenaUnit) != Global.ArenaSlots[Global.ArenaIndex]
+					|| (Hero Of(Global.ArenaUnit) != Null && Hero Of(Global.ArenaUnit) != Global.ArenaHeroes[Global.ArenaIndex])));
+					Global.ArenaBots[Global.ArenaKey] = Null;
+					Global.ArenaClaimUntil[Global.ArenaKey] = 0;
+					If(Is Dummy Bot(Global.ArenaUnit) && Global.ArenaUnit.ArenaRole == Global.ArenaIndex + 1);
+						Stop Facing(Global.ArenaUnit);
+						Stop Throttle In Direction(Global.ArenaUnit);
+						Stop Holding Button(Global.ArenaUnit, Button(Primary Fire));
+						Global.ArenaUnit.FightTracking = False;
+						Global.ArenaUnit.FightWalking = False;
+						Global.ArenaUnit.FightTarget = Null;
+						Global.ArenaUnit.FightFocus = Null;
+					End;
+					Global.ArenaUnit = Null;
+				End;
+				If(!Entity Exists(Global.ArenaUnit) && (Global.ArenaDirty || Total Time Elapsed >= Global.ArenaRetry[Global.ArenaKey]));
+					Global.ArenaOccupants = Filtered Array(Append To Array(All Players(Global.ArenaTeam), Players In Slot(Global.ArenaSlots[Global.ArenaIndex], Global.ArenaTeam)),
+						Entity Exists(Current Array Element) && Team Of(Current Array Element) == Global.ArenaTeam && Slot Of(Current Array Element) == Global.ArenaSlots[Global.ArenaIndex]);
+					If(Count Of(Global.ArenaOccupants) == 0);
+						If(!Global.ArenaCreated && Total Time Elapsed >= Global.ArenaRetry[Global.ArenaKey]
+							&& Total Time Elapsed >= Global.ArenaClaimUntil[Global.ArenaKey]);
+							Global.ArenaClaimUntil[Global.ArenaKey] = Total Time Elapsed + 8;
+							Global.ArenaRetry[Global.ArenaKey] = Total Time Elapsed + 3;
+							Global.ArenaCursor = (Global.ArenaKey + 1) % 6;
+							Global.ArenaCreated = True;
+							Global.ArenaSpawns = Spawn Points(Global.ArenaTeam);
+							Global.ArenaSpawn = Count Of(Global.ArenaSpawns) > 0 ? Random Value In Array(Global.ArenaSpawns) : Null;
+							Global.ArenaBefore = Last Created Entity;
+							Create Dummy Bot(Global.ArenaHeroes[Global.ArenaIndex], Global.ArenaTeam, Global.ArenaSlots[Global.ArenaIndex],
+								Global.ArenaSpawn != Null ? Position Of(Global.ArenaSpawn) : Global.Center + Vector(Global.ArenaKey % 2 == 0 ? -8 : 8, 1, -6),
+								Global.ArenaSpawn != Null ? Facing Direction Of(Global.ArenaSpawn) : Vector(Global.ArenaKey % 2 == 0 ? 1 : -1, 0, 0));
+							If(Last Created Entity != Global.ArenaBefore && Entity Exists(Last Created Entity) && Is Dummy Bot(Last Created Entity)
+								&& Team Of(Last Created Entity) == Global.ArenaTeam && Slot Of(Last Created Entity) == Global.ArenaSlots[Global.ArenaIndex]
+								&& (Hero Of(Last Created Entity) == Null || Hero Of(Last Created Entity) == Global.ArenaHeroes[Global.ArenaIndex]));
+								Global.ArenaUnit = Last Created Entity;
+							End;
+						End;
+					Else;
+						Global.ArenaRetry[Global.ArenaKey] = Total Time Elapsed + 2;
+						Global.ArenaFound = First Of(Global.ArenaOccupants);
+						If(Is Dummy Bot(Global.ArenaFound) && (Total Time Elapsed < Global.ArenaClaimUntil[Global.ArenaKey] || Global.ArenaFound.ArenaRole == Global.ArenaIndex + 1)
+							&& Hero Of(Global.ArenaFound) == Global.ArenaHeroes[Global.ArenaIndex]
+							&& Is True For All(Global.ArenaOccupants, Current Array Element == Global.ArenaFound));
+							Global.ArenaUnit = Global.ArenaFound;
+						Else If(!Is Dummy Bot(Global.ArenaFound) || !Is True For All(Global.ArenaOccupants, Current Array Element == Global.ArenaFound)
+							|| (Hero Of(Global.ArenaFound) != Null && Hero Of(Global.ArenaFound) != Global.ArenaHeroes[Global.ArenaIndex]));
+							Global.ArenaClaimUntil[Global.ArenaKey] = 0;
+						End;
+					End;
+					If(Entity Exists(Global.ArenaUnit));
+						Global.ArenaBots[Global.ArenaKey] = Global.ArenaUnit;
+						Global.ArenaClaimUntil[Global.ArenaKey] = 0;
+						Global.ArenaUnit.ArenaRole = Global.ArenaIndex + 1;
+						Global.ArenaUnit.ArenaLife = -1;
+					End;
+				End;
+				If(Entity Exists(Global.ArenaUnit) && Global.ArenaUnit == Global.ArenaBots[Global.ArenaKey] && Is Alive(Global.ArenaUnit)
+					&& Has Spawned(Global.ArenaUnit) && Hero Of(Global.ArenaUnit) == Global.ArenaHeroes[Global.ArenaIndex] && Global.ArenaUnit.ArenaLife != Global.ArenaUnit.LifeNumber);
+					If(Global.ArenaUnit.ArenaLife == -1);
+						Start Forcing Dummy Bot Name(Global.ArenaUnit, Evaluate Once(Global.ArenaNames[Global.ArenaKey]));
+					End;
+					Global.ArenaUnit.ArenaLife = Global.ArenaUnit.LifeNumber;
+					Set Ultimate Ability Enabled(Global.ArenaUnit, True);
+					Set Ability 2 Enabled(Global.ArenaUnit, Global.ArenaUnit.ArenaRole != 3);
+					If(Global.ArenaUnit.ArenaRole == 2);
+						Global.ArenaMissingHP = Max Health(Global.ArenaUnit) - Health(Global.ArenaUnit);
+						Set Max Health(Global.ArenaUnit, 200);
+						Set Player Health(Global.ArenaUnit, Max(1, Max Health(Global.ArenaUnit) - Global.ArenaMissingHP));
+						Start Scaling Player(Global.ArenaUnit, 0.500, False);
+						Start Modifying Hero Voice Lines(Global.ArenaUnit, 1.500, False);
+					End;
+				End;
+			End;
+			Global.ArenaDirty = False;
+		End;
+	}
+}
+
+rule("Match | Restart after the final summon")
+{
+	event
+	{
+		Ongoing - Global;
+	}
+	conditions
+	{
+		Global.Restarting == True;
+		Global.EventEnds == 0;
+		Global.BossPhase == 0;
+	}
+	actions
+	{
+		Restart Match;
+	}
+}
+
+rule("Island | Setlist and central jump pad")
+{
+	event
+	{
+		Ongoing - Global;
+	}
+	conditions
+	{
+		Global.Ready == True;
+	}
+	actions
+	{
+		If(Global.EventEnds > 0 && (Total Time Elapsed >= Global.EventEnds || Global.Restarting || !Is Game In Progress));
+			Global.NextEvent = 0;
+			If(Is Game In Progress && !Global.Restarting);
+				Global.NextEvent = (Global.EventKind + Random Integer(1, 6)) % 7;
+			End;
+			If(Global.EventKind != 0 && Global.EventEnds > 0);
+				Global.EventTargets = Filtered Array(All Players(All Teams), Current Array Element.AppliedEvent == Global.EventKind);
+				If(Global.EventKind == 2);
+					Set Gravity(Global.EventTargets, 100);
+				Else If(Global.EventKind == 3);
+					Stop Healing Modification(Global.HarmonyIncomingID);
+					Stop Healing Modification(Global.HarmonyOutgoingID);
+					Set Healing Dealt(Global.EventTargets, 100);
+					Set Healing Received(Global.EventTargets, 100);
+					Global.HarmonyBoosted = Empty Array;
+				Else If(Global.EventKind == 4);
+					Stop All Damage Over Time(Global.EventTargets);
+					Clear Status(Global.EventTargets, Burning);
+				Else If(Global.EventKind == 5);
+					Set Knockback Received(Filtered Array(Global.EventTargets, Current Array Element != Global.Boss && !Current Array Element.BossOwned), 100);
+					Set Knockback Received(Filtered Array(Global.EventTargets, Current Array Element == Global.Boss || Current Array Element.BossOwned), 20);
+				Else If(Global.EventKind == 6);
+					Global.JumperContacts = Empty Array;
+					Global.JumperGrounded = Empty Array;
+					Global.JumperLaunch = Empty Array;
+				Else If(Global.EventKind == 1);
+					Clear Status(Global.EventTargets, Hacked);
+				End;
+				Set Player Variable(Global.EventTargets, AppliedEvent, 0);
+				Set Player Variable(Global.EventTargets, AppliedUntil, 0);
+				Global.EventTargets = Empty Array;
+			End;
+			Global.EventEnds = 0;
+			Global.EventKind = 0;
+			Global.EventSeconds = 0;
+			Global.EventColor = Global.EventPalette[0];
+			Global.EventKind = Global.NextEvent;
+		End;
+		If(Global.EventEnds == 0 && Is Game In Progress && !Global.Restarting);
+			Global.EventEnds = Total Time Elapsed + Global.EventLengths[Global.EventKind];
+			Global.EventColor = Global.EventPalette[Global.EventKind];
+			If(Global.EventKind == 3);
+				Global.HarmonyBoosted = Filtered Array(All Players(All Teams), Current Array Element.EventSeat == 1 && !Is Dummy Bot(Current Array Element)
+					&& Current Array Element.AppliedEvent == 0
+					&& Is Alive(Current Array Element) && Has Spawned(Current Array Element)
+					&& Hero Of(Current Array Element) != Null);
+				Set Healing Dealt(Global.HarmonyBoosted, 200);
+				Set Healing Received(Global.HarmonyBoosted, 200);
+				Set Player Variable(Global.HarmonyBoosted, AppliedEvent, 3);
+				Set Player Variable(Global.HarmonyBoosted, AppliedUntil, Global.EventEnds);
+				Start Healing Modification(Filtered Array(All Players(All Teams), Current Array Element.EventSeat != 1 || Is Dummy Bot(Current Array Element)),
+					Global.HarmonyBoosted, 50, Receivers and Healers);
+				Global.HarmonyIncomingID = Last Healing Modification ID;
+				Start Healing Modification(Global.HarmonyBoosted,
+					Filtered Array(All Players(All Teams), Current Array Element.EventSeat != 1 || Is Dummy Bot(Current Array Element)), 50, Receivers and Healers);
+				Global.HarmonyOutgoingID = Last Healing Modification ID;
+			Else If(Global.EventKind == 6);
+				Global.JumperContacts = Empty Array;
+			End;
+		End;
+		Global.EventSeconds = Max(0, Round To Integer(Global.EventEnds - Total Time Elapsed, Up));
+		If(Is Game In Progress && !Global.Restarting && (Global.EventKind == 6 || Number Of Living Players(All Teams) > 0));
+			If(Global.EventKind == 6 && Total Time Elapsed < Global.EventEnds);
+				Global.JumperGrounded = Filtered Array(All Living Players(All Teams), Current Array Element.EventSeat == 1
+					&& !Is Dummy Bot(Current Array Element) && Has Spawned(Current Array Element) && Hero Of(Current Array Element) != Null
+					&& Is On Ground(Current Array Element));
+				Global.JumperLaunch = Filtered Array(Global.JumperGrounded, !Array Contains(Global.JumperContacts, Current Array Element));
+				Global.JumperContacts = Global.JumperGrounded;
+			End;
+			If(Global.EventKind != 6 || Total Time Elapsed >= Global.PadScanAt || Count Of(Global.JumperLaunch) > 0);
+				Global.PadScanAt = Total Time Elapsed + 0.160;
+				Global.PadOccupants = Players Within Radius(Global.Center, 3, All Teams, Off);
+				Global.PadGroup = Filtered Array(Global.PadOccupants, Is Alive(Current Array Element)
+					&& Total Time Elapsed >= Current Array Element.PadAfter
+					&& !(Global.BossPhase == 2 && Is Dummy Bot(Current Array Element) && Slot Of(Current Array Element) == 9));
+				If(Global.EventKind == 6 && Count Of(Global.JumperLaunch) > 0);
+					Set Player Variable(Filtered Array(Global.JumperLaunch, Array Contains(Global.PadOccupants, Current Array Element)
+						&& Total Time Elapsed < Current Array Element.PadAfter), PadAfter, Total Time Elapsed + 0.5);
+					Apply Impulse(Filtered Array(Global.JumperLaunch, !Array Contains(Global.PadGroup, Current Array Element)),
+						Vector(0, 1, 0), 35, To World, Cancel Contrary Motion XYZ);
+				End;
+				If(Count Of(Global.PadGroup) > 0);
+					Set Player Variable(Global.PadGroup, PadAfter, Total Time Elapsed + 0.5);
+					Apply Impulse(Global.PadGroup, Vector(0, 1, 0), 35, To World, Cancel Contrary Motion XYZ);
+					Set Ultimate Charge(Global.PadGroup, 100);
+					If(Total Time Elapsed >= Global.PadFlashAfter);
+						Play Effect(All Players(All Teams), Ring Explosion, Global.EventColor, Global.Center, 3);
+						Global.PadFlashAfter = Total Time Elapsed + 0.5;
+					End;
+				End;
+			End;
+		End;
+		Wait(Global.EventKind == 6 ? 0.016 : 0.160, Ignore Condition);
+		Loop If Condition Is True;
+	}
+}
+
+rule("AI | One fighter per pulse")
+{
+	event
+	{
+		Ongoing - Global;
+	}
+	conditions
+	{
+		Global.Ready == True;
+		Global.Restarting == False;
+		Is Game In Progress == True;
+		Count Of(Global.Players) > 0;
+	}
+	actions
+	{
+		Global.Fighter = Global.FightCursor < 6 ? Global.ArenaBots[Global.FightCursor] : (Global.BossPhase == 3 ? Global.Boss : Null);
+		If(Entity Exists(Global.Fighter) && Is Dummy Bot(Global.Fighter));
+			Global.FightEngage = False;
+			Global.FightUltNow = False;
+			If(Is Alive(Global.Fighter) && Has Spawned(Global.Fighter) && Global.Fighter.WasAlive
+				&& (Global.FightCursor == 6 || (Team Of(Global.Fighter) == (Global.FightCursor % 2 == 0 ? Team 1 : Team 2)
+				&& Slot Of(Global.Fighter) == Global.ArenaSlots[Round To Integer(Global.FightCursor / 2, Down)]
+				&& Hero Of(Global.Fighter) == Global.ArenaHeroes[Round To Integer(Global.FightCursor / 2, Down)])));
+				If(Global.Fighter.FightLife != Global.Fighter.LifeNumber);
+					Global.Fighter.FightLife = Global.Fighter.LifeNumber;
+					Global.Fighter.AbilityOneAt = 0;
+					Global.Fighter.AbilityTwoAt = 0;
+					Global.Fighter.UltimateAt = 0;
+					Global.Fighter.StrikeAt = 0;
+					Global.Fighter.FightSwitchAt = 0;
+					Global.Fighter.FightFocus = Null;
+				End;
+				Global.FightEnemyTeam = Opposite Team Of(Team Of(Global.Fighter));
+				If(Total Time Elapsed >= Global.Fighter.FightSwitchAt || (Global.Fighter.FightTracking
+					&& (!Entity Exists(Global.Fighter.FightTarget) || !Is Alive(Global.Fighter.FightTarget) || !Has Spawned(Global.Fighter.FightTarget)
+					|| Hero Of(Global.Fighter.FightTarget) == Null || Team Of(Global.Fighter.FightTarget) != Global.FightEnemyTeam
+					|| (Is Dummy Bot(Global.Fighter.FightTarget) && (Slot Of(Global.Fighter.FightTarget) == 9 || Global.Fighter.FightTarget.BossOwned)
+					&& !(Global.BossPhase == 3 && Global.Fighter.FightTarget == Global.Boss)))));
+					Global.FightTargets = Filtered Array(All Living Players(Global.FightEnemyTeam),
+						Entity Exists(Current Array Element) && Has Spawned(Current Array Element) && Hero Of(Current Array Element) != Null
+						&& (!Is Dummy Bot(Current Array Element) || (Slot Of(Current Array Element) != 9 && !Current Array Element.BossOwned)
+						|| (Global.BossPhase == 3 && Current Array Element == Global.Boss)));
+					If(Count Of(Global.FightTargets) > 1);
+						Global.FightTargets = Remove From Array(Global.FightTargets, Global.Fighter.FightTarget);
+					End;
+					Global.Fighter.FightTarget = Count Of(Global.FightTargets) > 0 ? Random Value In Array(Global.FightTargets) : Null;
+					Global.Fighter.FightSwitchAt = Total Time Elapsed + (Entity Exists(Global.Fighter.FightTarget) ? Random Real(6, 10) : Random Real(0.450, 0.900));
+				End;
+				Global.FightRetarget = Global.Fighter.FightFocus != Global.Fighter.FightTarget;
+				Global.FightWake = Global.Fighter.FightWalking && Total Time Elapsed >= Global.Fighter.FightWalkRetryAt
+					&& Horizontal Speed Of(Global.Fighter) < 0.350 && !Is Using Ultimate(Global.Fighter)
+					&& !Is Using Ability 1(Global.Fighter) && !Is Using Ability 2(Global.Fighter);
+				If(Entity Exists(Global.Fighter.FightTarget));
+					If(!Global.Fighter.FightTracking || Global.FightRetarget || Global.FightWake);
+						Start Facing(Global.Fighter, Direction Towards(Eye Position(Evaluate Once(Global.Fighter)), Eye Position(Player Variable(Evaluate Once(Global.Fighter), FightTarget))),
+							300, To World, Direction and Turn Rate);
+						Global.Fighter.FightTracking = True;
+					End;
+				Else If(Global.Fighter.FightTracking);
+					Stop Facing(Global.Fighter);
+					Global.Fighter.FightTracking = False;
+				End;
+				Global.Fighter.FightFocus = Global.Fighter.FightTarget;
+				If(Global.Fighter != Global.Boss);
+					If(Ability Cooldown(Global.Fighter, Button(Ability 1)) > 0);
+						Global.Fighter.AbilityOneAt = 0;
+					Else If(Global.Fighter.AbilityOneAt == 0);
+						Global.Fighter.AbilityOneAt = Total Time Elapsed + Random Real(4, 8);
+					End;
+				End;
+				If(Global.Fighter.ArenaRole != 3);
+					If(Ability Cooldown(Global.Fighter, Button(Ability 2)) > 0 && Ability Charge(Global.Fighter, Button(Ability 2)) <= 0);
+						Global.Fighter.AbilityTwoAt = 0;
+					Else If(Global.Fighter.AbilityTwoAt == 0);
+						Global.Fighter.AbilityTwoAt = Total Time Elapsed + Random Real(6, 10);
+					End;
+				End;
+				Global.FightDistance = Entity Exists(Global.Fighter.FightTarget) ? Distance Between(Global.Fighter, Global.Fighter.FightTarget) : 1000;
+				Global.FightCanCast = Global.FightDistance < 46 && !Has Status(Global.Fighter, Hacked)
+					&& !Is Using Ability 1(Global.Fighter) && !Is Using Ability 2(Global.Fighter)
+					&& Is In View Angle(Global.Fighter, Eye Position(Global.Fighter.FightTarget), 40)
+					&& Is In Line Of Sight(Eye Position(Global.Fighter), Eye Position(Global.Fighter.FightTarget), Enemy Barriers Block LOS);
+				Global.FightUltRange = Global.Fighter.ArenaRole == 3 ? 20 : 23;
+				If(Is Using Ultimate(Global.Fighter) || Ultimate Charge Percent(Global.Fighter) < 100);
+					Global.Fighter.UltimateAt = 0;
+				Else If(Global.Fighter.UltimateAt == 0);
+					Global.Fighter.UltimateAt = Total Time Elapsed + Random Real(5, 10);
+				End;
+				If(Global.Fighter.ArenaRole == 3 && Is Using Ultimate(Global.Fighter));
+					If(Global.Fighter.StrikeAt == 0);
+						Global.Fighter.StrikeAt = Total Time Elapsed + 2;
+					End;
+				Else If(!Is Using Ultimate(Global.Fighter) && Entity Exists(Global.Fighter.FightTarget));
+					Global.FightEngage = True;
+					If(Global.Fighter.UltimateAt > 0 && Total Time Elapsed >= Global.Fighter.UltimateAt
+						&& Global.FightCanCast && Global.FightDistance <= Global.FightUltRange);
+						Global.FightUltNow = True;
+						Global.Fighter.UltimateAt = Total Time Elapsed + Random Real(2, 4);
+						Global.Fighter.StrikeAt = 0;
+					Else If(Global.FightCanCast);
+						Global.FightFirst = Global.Fighter != Global.Boss && Global.Fighter.AbilityOneAt > 0 && Total Time Elapsed >= Global.Fighter.AbilityOneAt
+							&& (Global.Fighter.ArenaRole == 3 ? Global.FightDistance <= 11 : (Global.FightDistance >= 6 && Global.FightDistance <= 23));
+						Global.FightSecond = Global.Fighter.ArenaRole != 3 && Global.Fighter.AbilityTwoAt > 0
+							&& Total Time Elapsed >= Global.Fighter.AbilityTwoAt && Global.FightDistance <= 45;
+						If(Global.FightFirst || Global.FightSecond);
+							If(Global.FightFirst && (!Global.FightSecond || Random Integer(0, 1) == 0));
+								Press Button(Global.Fighter, Button(Ability 1));
+								Global.Fighter.AbilityOneAt = Total Time Elapsed + Random Real(4, 8);
+							Else;
+								Press Button(Global.Fighter, Button(Ability 2));
+								Global.Fighter.AbilityTwoAt = Total Time Elapsed + Random Real(6, 10);
+							End;
+						End;
+					End;
+				End;
+			Else;
+				If(Global.Fighter.FightTracking);
+					Stop Facing(Global.Fighter);
+					Global.Fighter.FightTracking = False;
+				End;
+				Global.Fighter.FightTarget = Null;
+				Global.Fighter.FightFocus = Null;
+			End;
+			Global.FightApproach = Global.FightEngage && Global.FightDistance > (Global.Fighter == Global.Boss ? 7 : (Global.Fighter.ArenaRole == 2 ? 2 : 3.500));
+			If(Global.FightApproach && (!Global.Fighter.FightWalking || Global.FightRetarget || Global.FightWake));
+				Start Throttle In Direction(Global.Fighter, Direction Towards(Position Of(Evaluate Once(Global.Fighter)), Position Of(Player Variable(Evaluate Once(Global.Fighter), FightTarget))),
+					1, To World, Replace existing throttle, Direction and Magnitude);
+				Global.Fighter.FightWalkRetryAt = Total Time Elapsed + Random Real(1.250, 1.750);
+			Else If(!Global.FightApproach && Global.Fighter.FightWalking);
+				Stop Throttle In Direction(Global.Fighter);
+			End;
+			Global.Fighter.FightWalking = Global.FightApproach;
+			Global.FightSwing = Global.FightEngage && !Global.FightUltNow && Global.FightDistance <= (Global.Fighter == Global.Boss ? 8 : (Global.Fighter.ArenaRole == 2 ? 2.500 : 4));
+			If(Global.FightSwing != Is Button Held(Global.Fighter, Button(Primary Fire)));
+				If(Global.FightSwing);
+					Start Holding Button(Global.Fighter, Button(Primary Fire));
+				Else;
+					Stop Holding Button(Global.Fighter, Button(Primary Fire));
+				End;
+			End;
+			If(Global.FightUltNow);
+				Press Button(Global.Fighter, Button(Ultimate));
+			Else If(Global.Fighter.ArenaRole == 3 && Global.Fighter.StrikeAt > 0 && Total Time Elapsed >= Global.Fighter.StrikeAt
+				&& Is Alive(Global.Fighter) && Is Using Ultimate(Global.Fighter) && Entity Exists(Global.Fighter.FightTarget));
+				Press Button(Global.Fighter, Button(Primary Fire));
+				Global.Fighter.StrikeAt = -1;
+			End;
+		End;
+		Global.FightCursor = (Global.FightCursor + 1) % (Global.BossPhase == 3 ? 7 : 6);
+		Wait(0.064, Abort When False);
+		Loop If Condition Is True;
+	}
+}
+
+rule("Ritual | Manage the reserved slots and the boss")
+{
+	event
+	{
+		Ongoing - Global;
+	}
+	conditions
+	{
+		Global.Ready == True;
+		Global.Restarting == False;
+		Global.RitualSeenBeat != Global.ClockBeat;
+		(Global.BossPhase == 1 || Global.BossPhase == 2 || Global.BossAwaiting[0] || Global.BossAwaiting[1]
+			|| (Entity Exists(Global.BossTracked[0]) && !(Global.BossPhase == 3 && Global.BossSide == 0))
+			|| (Entity Exists(Global.BossTracked[1]) && !(Global.BossPhase == 3 && Global.BossSide == 1))) == True;
+	}
+	actions
+	{
+		Global.RitualSeenBeat = Global.ClockBeat;
+		If(Global.BossPhase == 1 || Global.BossPhase == 2);
+			Global.RitualEnding = Global.RitualEnding || !Is Game In Progress || !Entity Exists(Global.Summoner) || Team Of(Global.Summoner) != Global.BossTeam;
+			Global.BossSeconds = Max(0, Round To Integer(Global.BossDeadline - Total Time Elapsed, Up));
+		End;
+		If(!Global.RitualEnding && Global.BossPhase == 1 && Global.BossSeconds == 0);
+			Global.RitualSlotTeam = Global.BossTeam;
+			Global.RitualWitnesses = Filtered Array(Append To Array(All Players(Global.RitualSlotTeam), Players In Slot(9, Global.RitualSlotTeam)),
+				Entity Exists(Current Array Element) && Team Of(Current Array Element) == Global.RitualSlotTeam && Slot Of(Current Array Element) == 9);
+			If(Count Of(Global.RitualWitnesses) > 0 || Entity Exists(Global.BossTracked[Global.BossSide])
+				|| (Global.BossAwaiting[Global.BossSide] && Total Time Elapsed < Global.BossClaimUntil[Global.BossSide]));
+				Small Message(Global.Summoner, Custom String("Boss slot occupied. Points kept. Eliminate an enemy to retry."));
+				Global.RitualEnding = True;
+			Else;
+				Global.BossPhase = 2;
+				Global.BossDeadline = Total Time Elapsed + 8;
+				Global.BossSeconds = 8;
+				Global.BossAwaiting[Global.BossSide] = True;
+				Global.BossClaimUntil[Global.BossSide] = Global.BossDeadline + 2;
+				Global.RitualPrevious = Last Created Entity;
+				Create Dummy Bot(Hero(Reinhardt), Global.BossTeam, 9, Global.Center, Vector(0, 0, 1));
+				If(Last Created Entity != Global.RitualPrevious && Entity Exists(Last Created Entity) && Is Dummy Bot(Last Created Entity)
+					&& Team Of(Last Created Entity) == Global.BossTeam && Slot Of(Last Created Entity) == 9
+					&& (Hero Of(Last Created Entity) == Hero(Reinhardt) || Hero Of(Last Created Entity) == Null));
+					Global.BossTracked[Global.BossSide] = Last Created Entity;
+					Global.BossAwaiting[Global.BossSide] = False;
+				End;
+			End;
+		End;
+		If(!Global.RitualEnding && Global.BossPhase == 2 && Global.BossSeconds == 0);
+			Small Message(Global.Summoner, Custom String("Boss unavailable. Points kept. Eliminate an enemy to retry."));
+			Global.RitualEnding = True;
+		End;
+		For Global Variable(RitualSide, 0, 2, 1);
+			If(Global.BossAwaiting[Global.RitualSide] && Total Time Elapsed >= Global.BossClaimUntil[Global.RitualSide]);
+				Global.BossAwaiting[Global.RitualSide] = False;
+			End;
+			If(Global.BossAwaiting[Global.RitualSide] || (Entity Exists(Global.BossTracked[Global.RitualSide])
+				&& !(Global.BossPhase == 3 && Global.RitualSide == Global.BossSide)));
+				Global.RitualSlotTeam = Global.RitualSide == 0 ? Team 1 : Team 2;
+				Global.RitualWitnesses = Filtered Array(Append To Array(All Players(Global.RitualSlotTeam), Players In Slot(9, Global.RitualSlotTeam)),
+					Entity Exists(Current Array Element) && Team Of(Current Array Element) == Global.RitualSlotTeam && Slot Of(Current Array Element) == 9);
+				If(Global.BossAwaiting[Global.RitualSide] && Count Of(Global.RitualWitnesses) > 0);
+					Global.RitualBody = First Of(Global.RitualWitnesses);
+					If(Is Dummy Bot(Global.RitualBody) && Hero Of(Global.RitualBody) == Hero(Reinhardt)
+						&& Is True For All(Global.RitualWitnesses, Current Array Element == Global.RitualBody));
+						Global.BossTracked[Global.RitualSide] = Global.RitualBody;
+						Global.BossAwaiting[Global.RitualSide] = False;
+					Else If(!Is Dummy Bot(Global.RitualBody) || Is True For Any(Global.RitualWitnesses, Current Array Element != Global.RitualBody)
+						|| (Hero Of(Global.RitualBody) != Null && Hero Of(Global.RitualBody) != Hero(Reinhardt)));
+						Global.BossAwaiting[Global.RitualSide] = False;
+						If(Global.BossPhase == 2 && Global.RitualSide == Global.BossSide && !Global.RitualEnding);
+							Small Message(Global.Summoner, Custom String("Boss slot occupied. Points kept. Eliminate an enemy to retry."));
+							Global.RitualEnding = True;
+						End;
+					End;
+				End;
+				Global.RitualBody = Global.BossTracked[Global.RitualSide];
+				If(Entity Exists(Global.RitualBody) && !Global.RitualBody.BossOwned && Is Dummy Bot(Global.RitualBody)
+					&& Slot Of(Global.RitualBody) == 9 && Team Of(Global.RitualBody) == Global.RitualSlotTeam);
+					Global.RitualBody.BossOwned = True;
+					Set Primary Fire Enabled(Global.RitualBody, False);
+					Set Secondary Fire Enabled(Global.RitualBody, False);
+					Set Ability 1 Enabled(Global.RitualBody, False);
+					Set Ability 2 Enabled(Global.RitualBody, False);
+					Set Ultimate Ability Enabled(Global.RitualBody, False);
+					Set Damage Dealt(Global.RitualBody, 0);
+					Set Damage Received(Global.RitualBody, 0);
+					Set Invisible(Global.RitualBody, All);
+				End;
+				If(Entity Exists(Global.RitualBody) && Global.RitualBody.BossOwned && Global.RitualBody.AppliedEvent != 0);
+					Global.RitualSavedActor = Global.Actor;
+					Global.Actor = Global.RitualBody;
+					If(Global.Actor.AppliedEvent == 2);
+						Set Gravity(Global.Actor, 100);
+					Else If(Global.Actor.AppliedEvent == 3);
+						Set Healing Dealt(Global.Actor, 100);
+						Set Healing Received(Global.Actor, 100);
+						Modify Global Variable(HarmonyBoosted, Remove From Array By Value, Global.Actor);
+					Else If(Global.Actor.AppliedEvent == 4);
+						Stop All Damage Over Time(Global.Actor);
+						Clear Status(Global.Actor, Burning);
+					Else If(Global.Actor.AppliedEvent == 5);
+						Set Knockback Received(Global.Actor, Global.Actor == Global.Boss || Global.Actor.BossOwned ? 20 : 100);
+					Else If(Global.Actor.AppliedEvent == 1);
+						Clear Status(Global.Actor, Hacked);
+					End;
+					Global.Actor.AppliedEvent = 0;
+					Global.Actor.AppliedUntil = 0;
+					Global.Actor = Global.RitualSavedActor;
+					Global.RitualSavedActor = Null;
+				End;
+				If(Entity Exists(Global.RitualBody) && !Global.RitualEnding && Global.BossPhase == 2 && Global.RitualSide == Global.BossSide);
+					Global.Boss = Global.RitualBody;
+				Else If(Entity Exists(Global.RitualBody));
+					If(Entity Exists(Global.RitualBody) && Is Dummy Bot(Global.RitualBody) && Global.RitualBody.BossOwned);
+						Set Damage Dealt(Global.RitualBody, 0);
+						Set Damage Received(Global.RitualBody, 0);
+						Set Primary Fire Enabled(Global.RitualBody, False);
+						Set Ability 2 Enabled(Global.RitualBody, False);
+						Set Ultimate Ability Enabled(Global.RitualBody, False);
+						Set Invisible(Global.RitualBody, All);
+						Stop Facing(Global.RitualBody);
+						Stop Throttle In Direction(Global.RitualBody);
+						Stop Holding Button(Global.RitualBody, Button(Primary Fire));
+						If(!Is True For Any(Global.RitualWitnesses, Current Array Element != Global.RitualBody)
+							&& (Is Dead(Global.RitualBody) || (Team Of(Global.RitualBody) == Global.RitualSlotTeam && Slot Of(Global.RitualBody) == 9)));
+							Destroy Dummy Bot(Global.RitualSlotTeam, 9);
+						End;
+					End;
+				End;
+			End;
+		End;
+	}
+}
+
+rule("Ritual | Reveal the acquired boss")
+{
+	event
+	{
+		Ongoing - Global;
+	}
+	conditions
+	{
+		Global.BossPhase == 2;
+		Global.RitualEnding == False;
+		Total Time Elapsed < Global.BossDeadline;
+		(Is Game In Progress && !Global.Restarting && Entity Exists(Global.Summoner) && Team Of(Global.Summoner) == Global.BossTeam) == True;
+		(Entity Exists(Global.Boss) && Global.Boss == Global.BossTracked[Global.BossSide] && Global.Boss.BossOwned
+			&& Is Alive(Global.Boss) && Is Dummy Bot(Global.Boss) && Has Spawned(Global.Boss)
+			&& Hero Of(Global.Boss) == Hero(Reinhardt) && Slot Of(Global.Boss) == 9 && Team Of(Global.Boss) == Global.BossTeam) == True;
+	}
+	actions
+	{
+		Global.RitualSlotTeam = Global.BossTeam;
+		Global.RitualBody = Global.Boss;
+		Global.RitualWitnesses = Filtered Array(Append To Array(All Players(Global.RitualSlotTeam), Players In Slot(9, Global.RitualSlotTeam)),
+			Entity Exists(Current Array Element) && Team Of(Current Array Element) == Global.RitualSlotTeam && Slot Of(Current Array Element) == 9);
+		If(Count Of(Global.RitualWitnesses) > 0 && Is True For All(Global.RitualWitnesses, Current Array Element == Global.Boss));
+			Global.Boss = Global.RitualBody;
+			Set Primary Fire Enabled(Global.Boss, True);
+			Set Ability 2 Enabled(Global.Boss, True);
+			Set Ultimate Ability Enabled(Global.Boss, True);
+			Global.BossSpawnDeaths = Number Of Deaths(Global.Boss);
+			Start Scaling Player(Global.Boss, 3, False);
+			Set Max Health(Global.Boss, 300);
+			Heal(Global.Boss, Null, 10000);
+			Set Damage Dealt(Global.Boss, 100);
+			Set Knockback Received(Global.Boss, 20);
+			Start Modifying Hero Voice Lines(Global.Boss, 0.500, False);
+			Start Forcing Dummy Bot Name(Global.Boss, Evaluate Once(Global.BossTeam) == Team 1 ? Custom String("Solstice") : Custom String("Eclipse"));
+			Teleport(Global.Boss, Global.Center);
+			Set Damage Received(Global.Boss, 100);
+			Set Invisible(Global.Boss, None);
+			Global.Boss.PadAfter = Total Time Elapsed + 1;
+			Global.BossPosition = Global.Center;
+			Global.BossDeadline = Total Time Elapsed + 60;
+			Global.BossSeconds = 60;
+			Global.BossPercent = 100;
+			Global.LastSummoner = Global.Summoner;
+			Set Player Variable(Global.Humans, Points, 0);
+			Global.LeadPoints = 0;
+			Create Icon(All Players(All Teams), Global.Boss, Skull, Visible To and Position, Global.RitualCrimson, True);
+			Global.BossIcon = Last Created Entity;
+			Global.BossPhase = 3;
+			Play Effect(All Players(All Teams), Lúcio Sound Barrier Cast Effect, Global.BossTeamColor, Global.BossPosition, 1);
+			Play Effect(All Players(All Teams), Lúcio Sound Barrier Cast Sound, Color(White), Global.BossPosition, 75);
+		Else;
+			Global.Boss = Null;
+		End;
+	}
+}
+
+rule("Ritual | End the summon")
+{
+	event
+	{
+		Ongoing - Global;
+	}
+	conditions
+	{
+		Global.BossPhase > 0;
+		(Global.RitualEnding || Global.Restarting || !Is Game In Progress || !Entity Exists(Global.Summoner)
+			|| Team Of(Global.Summoner) != Global.BossTeam || (Global.BossPhase == 3 && (Global.BossDefeated
+			|| !Entity Exists(Global.Boss) || !Is Alive(Global.Boss) || Number Of Deaths(Global.Boss) > Global.BossSpawnDeaths
+			|| Global.BossSeconds <= 0 || Total Time Elapsed >= Global.BossDeadline))) == True;
+	}
+	actions
+	{
+		If(Global.BossPhase > 0);
+			If(Global.BossPhase == 3);
+				Destroy Icon(Global.BossIcon);
+				If(Entity Exists(Global.Boss));
+					If(Is Dead(Global.Boss));
+						Global.BossDefeated = True;
+						Global.BossPosition = Position Of(Global.Boss);
+					Else If(Number Of Deaths(Global.Boss) > Global.BossSpawnDeaths);
+						Global.BossDefeated = True;
+					Else If(Is Alive(Global.Boss) && !Global.BossDefeated);
+						Global.BossPosition = Position Of(Global.Boss);
+					End;
+				End;
+				If(Global.BossDefeated);
+					Play Effect(All Players(All Teams), DVa Self Destruct Explosion Effect, Global.BossTeamColor, Global.BossPosition, 1);
+					Play Effect(All Players(All Teams), DVa Self Destruct Explosion Sound, Color(White), Global.BossPosition, 75);
+				Else;
+					Play Effect(All Players(All Teams), Moira Fade Disappear Effect, Global.BossTeamColor, Global.BossPosition + Vector(0, 1.5, 0), 1);
+					Play Effect(All Players(All Teams), Ring Explosion, Custom Color(225, 203, 255, 255), Global.BossPosition, 5.500);
+					Play Effect(All Players(All Teams), Moira Fade Disappear Sound, Color(White), Global.BossPosition, 65);
+				End;
+				Global.BossDefeated = False;
+			End;
+			Global.BossPhase = 0;
+			Global.BossSeconds = 0;
+			Global.BossPercent = 0;
+			Global.Boss = Null;
+			Global.Summoner = Null;
+			If(Global.BossAwaiting[Global.BossSide]);
+				Global.BossClaimUntil[Global.BossSide] = Min(Global.BossClaimUntil[Global.BossSide], Total Time Elapsed + 2);
+			End;
+			Global.RitualBody = Global.BossTracked[Global.BossSide];
+			If(Entity Exists(Global.RitualBody) && Global.RitualBody.BossOwned);
+				Global.RitualSlotTeam = Global.BossTeam;
+				Global.RitualWitnesses = Filtered Array(Append To Array(All Players(Global.RitualSlotTeam), Players In Slot(9, Global.RitualSlotTeam)),
+					Entity Exists(Current Array Element) && Team Of(Current Array Element) == Global.RitualSlotTeam && Slot Of(Current Array Element) == 9);
+				If(Entity Exists(Global.RitualBody) && Global.RitualBody.BossOwned && Global.RitualBody.AppliedEvent != 0);
+					Global.RitualSavedActor = Global.Actor;
+					Global.Actor = Global.RitualBody;
+					If(Global.Actor.AppliedEvent == 2);
+						Set Gravity(Global.Actor, 100);
+					Else If(Global.Actor.AppliedEvent == 3);
+						Set Healing Dealt(Global.Actor, 100);
+						Set Healing Received(Global.Actor, 100);
+						Modify Global Variable(HarmonyBoosted, Remove From Array By Value, Global.Actor);
+					Else If(Global.Actor.AppliedEvent == 4);
+						Stop All Damage Over Time(Global.Actor);
+						Clear Status(Global.Actor, Burning);
+					Else If(Global.Actor.AppliedEvent == 5);
+						Set Knockback Received(Global.Actor, Global.Actor == Global.Boss || Global.Actor.BossOwned ? 20 : 100);
+					Else If(Global.Actor.AppliedEvent == 1);
+						Clear Status(Global.Actor, Hacked);
+					End;
+					Global.Actor.AppliedEvent = 0;
+					Global.Actor.AppliedUntil = 0;
+					Global.Actor = Global.RitualSavedActor;
+					Global.RitualSavedActor = Null;
+				End;
+				If(Entity Exists(Global.RitualBody) && Is Dummy Bot(Global.RitualBody) && Global.RitualBody.BossOwned);
+					Set Damage Dealt(Global.RitualBody, 0);
+					Set Damage Received(Global.RitualBody, 0);
+					Set Primary Fire Enabled(Global.RitualBody, False);
+					Set Ability 2 Enabled(Global.RitualBody, False);
+					Set Ultimate Ability Enabled(Global.RitualBody, False);
+					Set Invisible(Global.RitualBody, All);
+					Stop Facing(Global.RitualBody);
+					Stop Throttle In Direction(Global.RitualBody);
+					Stop Holding Button(Global.RitualBody, Button(Primary Fire));
+					If(!Is True For Any(Global.RitualWitnesses, Current Array Element != Global.RitualBody)
+						&& (Is Dead(Global.RitualBody) || (Team Of(Global.RitualBody) == Global.RitualSlotTeam && Slot Of(Global.RitualBody) == 9)));
+						Destroy Dummy Bot(Global.RitualSlotTeam, 9);
+					End;
+				End;
+			End;
+			For Global Variable(PointsIndex, 0, Count Of(Global.Humans), 1);
+				Global.PointsPlayer = Global.Humans[Global.PointsIndex];
+				If(Entity Exists(Global.PointsPlayer));
+					Global.PointsPlayer.KnownElims = Number Of Eliminations(Global.PointsPlayer);
+					Global.PointsPlayer.ElimsReady = True;
+				End;
+			End;
+		End;
+		Global.RitualEnding = False;
+	}
+}

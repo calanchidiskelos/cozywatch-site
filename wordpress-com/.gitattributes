@@ -1,0 +1,12 @@
+pages/*.html -text
+templates/*.html -text
+parts/*.html -text
+navigation/*.html -text
+downloads/*.txt -text
+downloads/cozychaos.txt whitespace=cr-at-eol
+images/* binary
+*.css -text
+*.json text eol=lf
+*.md text eol=lf
+*.mjs text eol=lf
+cozywatch-pages.xml text eol=lf

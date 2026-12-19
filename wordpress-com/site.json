@@ -1,0 +1,247 @@
+{
+  "origin": "https://cozywatch.org",
+  "theme": "ipsum",
+  "blogname": "Cozywatch",
+  "blogdescription": "Games, music, and a little room to unwind.",
+  "language": "en_US",
+  "timezone_string": "",
+  "gmt_offset": 0,
+  "show_on_front": "page",
+  "page_on_front": 10,
+  "permalink_structure": "/%year%/%monthnum%/%day%/%postname%/",
+  "site_icon": 6,
+  "default_social_image": 7,
+  "navigation": {
+    "id": 5,
+    "title": "Main",
+    "file": "navigation/main.html"
+  },
+  "templates": [
+    {
+      "slug": "header",
+      "file": "parts/header.html"
+    },
+    {
+      "slug": "footer",
+      "file": "parts/footer.html"
+    },
+    {
+      "slug": "front-page",
+      "file": "templates/front-page.html"
+    },
+    {
+      "slug": "page",
+      "file": "templates/page.html"
+    }
+  ],
+  "pages": [
+    {
+      "id": 1,
+      "slug": "about",
+      "title": "About",
+      "path": "/about/",
+      "parent": 0,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-14T08:22:57",
+      "excerpt": "Meet Cozywatch, an independent space for games, music and community, created and maintained by one person.",
+      "file": "pages/about.html"
+    },
+    {
+      "id": 10,
+      "slug": "cozywatch-home",
+      "title": "Cozywatch",
+      "path": "/",
+      "parent": 0,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-14T08:31:25",
+      "excerpt": "A quiet corner for games, music and community. Explore Cozywatch, discover new sounds and find your next place to unwind.",
+      "file": "pages/cozywatch-home.html"
+    },
+    {
+      "id": 12,
+      "slug": "overwatch",
+      "title": "Overwatch",
+      "path": "/overwatch/",
+      "parent": 0,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-12T18:22:50",
+      "excerpt": "Choose an Overwatch Workshop mode. Find the import code, gameplay guide and support for Cozywatch or Cozychaos.",
+      "file": "pages/overwatch.html"
+    },
+    {
+      "id": 14,
+      "slug": "gta-vi",
+      "title": "GTA VI",
+      "path": "/gta-vi/",
+      "parent": 0,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-12T18:22:53",
+      "excerpt": "Grand Cozy Auto is a future community-server idea for GTA VI, dependent on a PC release and support for community servers.",
+      "file": "pages/gta-vi.html"
+    },
+    {
+      "id": 15,
+      "slug": "soundtrack",
+      "title": "Soundtrack",
+      "path": "/soundtrack/",
+      "parent": 0,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-14T08:49:16",
+      "excerpt": "Visit Subwoofer RCF, my personal music blog, to explore the discographies of metal bands.",
+      "file": "pages/soundtrack.html"
+    },
+    {
+      "id": 16,
+      "slug": "support",
+      "title": "Support",
+      "path": "/support/",
+      "parent": 0,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-16T21:04:16",
+      "excerpt": "Report a Workshop bug, share an idea for Cozywatch or its website, or contact the project by email.",
+      "file": "pages/support.html"
+    },
+    {
+      "id": 17,
+      "slug": "bug-report",
+      "title": "Bug Report",
+      "path": "/bug-report/",
+      "parent": 0,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-14T08:49:25",
+      "excerpt": "Report a bug in Cozywatch or Cozychaos. Choose the Workshop mode, describe what happened and rate its severity, or send feedback about the website.",
+      "file": "pages/bug-report.html"
+    },
+    {
+      "id": 19,
+      "slug": "copyright",
+      "title": "Copyright",
+      "path": "/copyright/",
+      "parent": 0,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-12T18:23:14",
+      "excerpt": "Cozywatch’s original public content is free to copy, export, adapt and share, including for commercial use.",
+      "file": "pages/copyright.html"
+    },
+    {
+      "id": 24,
+      "slug": "feedback",
+      "title": "Feedback",
+      "path": "/feedback/",
+      "parent": 0,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-12T18:25:01",
+      "excerpt": "Share an idea for Cozywatch or report a website problem. Your player name is optional.",
+      "file": "pages/feedback.html"
+    },
+    {
+      "id": 25,
+      "slug": "privacy",
+      "title": "Privacy Policy",
+      "path": "/privacy/",
+      "parent": 0,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-16T21:04:54",
+      "excerpt": "How Cozywatch handles Workshop reports, app support, feedback and visitor data.",
+      "file": "pages/privacy.html"
+    },
+    {
+      "id": 29,
+      "slug": "cozychaos",
+      "title": "Cozychaos",
+      "path": "/overwatch/cozychaos/",
+      "parent": 12,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-14T10:50:17",
+      "excerpt": "Play Cozychaos on Workshop Island. Import BT2070, learn the seven events and earn 30 personal Summoning Points to call a Mega Boss.",
+      "file": "pages/cozychaos.html"
+    },
+    {
+      "id": 30,
+      "slug": "cozywatch",
+      "title": "Cozywatch",
+      "path": "/overwatch/cozywatch/",
+      "parent": 12,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-19T11:06:16",
+      "excerpt": "Play Cozywatch, a free, fan-made Overwatch Workshop mode. Get the import code and script, then explore every control and feature.",
+      "file": "pages/cozywatch.html"
+    },
+    {
+      "id": 34,
+      "slug": "streamturn",
+      "title": "StreamTurn",
+      "path": "/streamturn/",
+      "parent": 0,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-18T10:55:27",
+      "excerpt": "Download StreamTurn for Linux and manage two Twitch streams and one Kick stream from a local dashboard in Google Chrome.",
+      "file": "pages/streamturn.html"
+    },
+    {
+      "id": 56,
+      "slug": "chrome-extensions",
+      "title": "App has moved",
+      "path": "/chrome-extensions/",
+      "parent": 0,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-14T08:31:31",
+      "excerpt": "",
+      "file": "pages/chrome-extensions.html"
+    },
+    {
+      "id": 61,
+      "slug": "app",
+      "title": "App",
+      "path": "/app/",
+      "parent": 0,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-16T21:04:06",
+      "excerpt": "Download Cozy Music Cleaner for Windows or StreamTurn for Linux. Find setup guides, release details and support for each app.",
+      "file": "pages/app.html"
+    },
+    {
+      "id": 89,
+      "slug": "cozymusiccleaner",
+      "title": "Cozy Music Cleaner",
+      "path": "/cozymusiccleaner/",
+      "parent": 0,
+      "menu_order": 0,
+      "template": "",
+      "comment_status": "closed",
+      "modified": "2026-12-16T21:06:40",
+      "excerpt": "Download Cozy Music Cleaner for Windows. Compare duplicate music files, listen to matches and choose which copies to keep. Includes a guide and support.",
+      "file": "pages/cozymusiccleaner.html"
+    }
+  ]
+}

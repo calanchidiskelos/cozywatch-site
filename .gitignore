@@ -1,0 +1,35 @@
+# Local tools and operating system files
+node_modules/
+.cache/
+coverage/
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local configuration, credentials and database exports
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.sql
+*.sql.gz
+wp-config.php
+wp-config-*.php
+
+# Private backups, uploads and third-party application packages
+*.wpress
+*.bundle
+*.zip
+*.tar
+*.gz
+**/updraft/
+**/updraftplus/
+**/wp-content/uploads/
+backups/
+*.WordPress.*.xml

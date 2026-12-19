@@ -1,0 +1,87 @@
+[
+  {
+    "id": 6,
+    "title": "Cozywatch Moon",
+    "url": "https://cozywatch.org/wp-content/uploads/2026/12/cozywatch-moon.png",
+    "alt_text": "Cozywatch crescent moon",
+    "mime_type": "image/png",
+    "file": "images/cozywatch-moon.png",
+    "bytes": 29691,
+    "sha256": "32096b9f72bb6bf4b0933f6c92a3ca2172c869b55e25f1ac517398f7cc529b96",
+    "origin": "repository"
+  },
+  {
+    "id": 7,
+    "title": "Cozywatch social preview",
+    "url": "https://cozywatch.org/wp-content/uploads/2026/12/cozywatch-social.png",
+    "alt_text": "Cozywatch",
+    "mime_type": "image/png",
+    "file": "images/cozywatch-social.png",
+    "bytes": 15832,
+    "sha256": "1dc1a0252c51dd26930bb4404a16608aa5724590bba1dcff6c793cc94a7f4245",
+    "origin": "repository"
+  },
+  {
+    "id": 95,
+    "title": "Cozywatch 0.8.9",
+    "url": "https://cozywatch.org/wp-content/uploads/2026/12/cozywatch.txt",
+    "alt_text": "",
+    "mime_type": "text/plain",
+    "file": "downloads/cozywatch.txt",
+    "bytes": 328197,
+    "sha256": "835d5bc1beef3b55a05dd5d4692e22d43a939f6723dea58e19b3102d78ed20f1",
+    "origin": "repository"
+  },
+  {
+    "id": 47,
+    "title": "StreamTurn dashboard preview",
+    "url": "https://cozywatch.org/wp-content/uploads/2026/12/streamturn-dashboard-preview.jpg",
+    "alt_text": "StreamTurn preview with two Twitch slots, one Kick slot, system resources and recent activity.",
+    "mime_type": "image/jpeg",
+    "file": "images/streamturn-dashboard-preview.jpg",
+    "bytes": 105500,
+    "sha256": "5a52c14125e2fae95408e9b2729c5bfab9029eabb53abb575345fa5df99caa6a",
+    "origin": "repository"
+  },
+  {
+    "id": 77,
+    "title": "Cozychaos",
+    "url": "https://cozywatch.org/wp-content/uploads/2026/12/Cozychaos.txt",
+    "alt_text": "",
+    "mime_type": "text/plain",
+    "file": "downloads/cozychaos.txt",
+    "bytes": 56131,
+    "sha256": "58630a497f01483d81dbbb9b4e3a3ae997a8e1d7ed4a2ee8fca918e62941a6d1",
+    "origin": "repository"
+  },
+  {
+    "id": 102,
+    "title": "streamturn-1.2.0-linux-x64",
+    "url": "https://cozywatch.org/wp-content/uploads/2026/12/streamturn-1.2.0-linux-x64.zip",
+    "alt_text": "",
+    "mime_type": "application/zip",
+    "file": "downloads/streamturn-1.2.0-linux-x64.zip",
+    "bytes": 219655,
+    "sha256": "fd0d4fd8b1ed723effac2c7d85f2d0586f0cbfc70fb0f3226a4cf89adc350793",
+    "version": "1.2.0",
+    "release_date": "2026-12-18",
+    "page_id": 34,
+    "form_id": 11,
+    "origin": "wordpress-download"
+  },
+  {
+    "id": 85,
+    "title": "CozyMusicCleaner-1.2.1-English",
+    "url": "https://cozywatch.org/wp-content/uploads/2026/12/CozyMusicCleaner-1.2.1-English.zip",
+    "alt_text": "",
+    "mime_type": "application/zip",
+    "file": "downloads/CozyMusicCleaner-1.2.1-English.zip",
+    "bytes": 15212984,
+    "sha256": "64f574232f6bfbedb8303efcfec44ba42d28d593d3f41111902ce01dc24cd368",
+    "version": "1.2.1",
+    "release_date": "2026-12-16",
+    "page_id": 89,
+    "form_id": 84,
+    "origin": "wordpress-download"
+  }
+]

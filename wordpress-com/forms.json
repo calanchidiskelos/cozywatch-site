@@ -1,0 +1,148 @@
+[
+  {
+    "id": 8,
+    "title": "Cozywatch Workshop support",
+    "fields": [
+      {
+        "name": "Workshop mode",
+        "type": "hidden",
+        "value": "Cozywatch"
+      },
+      {
+        "name": "Workshop version",
+        "type": "hidden",
+        "value": "0.8.9"
+      },
+      {
+        "label": "Player name (optional)",
+        "type": "text",
+        "required": false
+      },
+      {
+        "label": "Severity",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Low — Minor annoyance",
+          "Medium — Affects gameplay",
+          "High — Breaks the mode"
+        ]
+      },
+      {
+        "label": "What happened?",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Cozychaos Workshop support",
+    "fields": [
+      {
+        "name": "Workshop mode",
+        "type": "hidden",
+        "value": "Cozychaos"
+      },
+      {
+        "name": "Workshop version",
+        "type": "hidden",
+        "value": "1.7.6"
+      },
+      {
+        "label": "Player name (optional)",
+        "type": "text",
+        "required": false
+      },
+      {
+        "label": "Severity",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Low — Minor annoyance",
+          "Medium — Affects gameplay",
+          "High — Breaks the mode"
+        ]
+      },
+      {
+        "label": "What happened?",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "StreamTurn support",
+    "fields": [
+      {
+        "label": "What do you need help with?",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Installation",
+          "Chrome connection",
+          "Twitch",
+          "Kick",
+          "Other"
+        ]
+      },
+      {
+        "label": "Name (optional)",
+        "type": "text",
+        "required": false
+      },
+      {
+        "label": "Your message",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Website feedback",
+    "fields": [
+      {
+        "label": "Player name (optional)",
+        "type": "text",
+        "required": false
+      },
+      {
+        "label": "Your feedback",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": 84,
+    "title": "Cozy Music Cleaner support",
+    "fields": [
+      {
+        "label": "What do you need help with?",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Getting started",
+          "Scanning folders",
+          "Match results",
+          "Playback",
+          "CSV reports",
+          "Recycle Bin",
+          "Other"
+        ]
+      },
+      {
+        "label": "Name (optional)",
+        "type": "text",
+        "required": false
+      },
+      {
+        "label": "Your message",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  }
+]
