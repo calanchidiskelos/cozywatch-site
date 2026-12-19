@@ -41,7 +41,7 @@ The Cozywatch guide includes a [Dark Roulette simulator](https://cozywatch.org/o
 
 ### Apps and website downloads
 
-The [Cozywatch Website page](https://cozywatch.org/website/) offers a direct download of the latest source ZIP from `main`, a separate WordPress XML export and instructions for reusing the site. Both downloads work without a GitHub account.
+On [Cozywatch Website](https://cozywatch.org/website/) you can download the site ZIP, open **Full WordPress XML** and copy or save the complete export. Both downloads stay on Cozywatch. The [publishing instructions](wordpress-com/README.md#publish-the-website-downloads) explain how to update the ZIP and XML together.
 
 | App | Platform | Website guide |
 | --- | --- | --- |

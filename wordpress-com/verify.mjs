@@ -98,17 +98,15 @@ function verify(read, hash, byteLength, assets) {
     check(byteLength(code) === mode.bytes && hash(code) === mode.sha256, 'Embedded script differs from ' + mode.file);
   }
   check(bodies.get('/chrome-extensions/').includes('url=' + site.origin + '/app/'), 'Old URL mismatch');
-  // The website ZIP follows main directly. Unlike the app packages it has no fixed media ID or hash.
+  // The publisher embeds the current export and supplies the ZIP after packaging.
   const website = bodies.get('/website/');
   check(website && bodies.get('/app/')?.includes('href="/website/"'), 'Missing Cozywatch Website page or app card');
-  const repository = 'calanchidiskelos/cozywatch-site';
-  const zip = 'https://codeload.github.com/' + repository + '/zip/refs/heads/main';
-  const anchors = website.match(/<a\b[^>]*>/gi) || [];
-  const download = anchors.find(a => a.includes('href="' + zip + '"'));
-  check(download && /\sdownload(?:\s|=|>)/i.test(download) &&
-    (!/\starget\s*=/i.test(download) || /\starget\s*=\s*["']_self["']/i.test(download)),
-    'Website ZIP must download directly in the current tab');
-  check(anchors.some(a => a.includes('href="https://github.com/' + repository + '"')), 'Missing website source link');
+  check(!/github(?:usercontent)?\.com/i.test(website) && website.includes('id="website-download"'),
+    'Website downloads must stay on the site');
+  check(website.includes('id="get-code"') && website.includes('data-copy="xml"') &&
+    website.includes('download="cozywatch-pages.xml"') &&
+    /<pre\b[^>]*><textarea class="cw-code-source"[^>]*readonly wrap="off"[^>]*><\/textarea><\/pre>/.test(website),
+    'Missing Workshop-style XML panel or recursive copy of the export');
   const support = website.match(/<details\b[^>]*>\s*<summary\b[^>]*>\s*Support\s*<\/summary>([\s\S]*?)<\/details>/i);
   const feedback = supportForms.get(pages.get('/feedback/')?.id);
   check(feedback !== undefined && support && formRefs(support[1]).includes(feedback),

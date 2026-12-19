@@ -8,7 +8,7 @@
     <title>Cozywatch</title>
     <link>https://cozywatch.org</link>
     <description>Games, music, and a little room to unwind.</description>
-    <pubDate>Sat, 19 Dec 2026 12:15:15 +0000</pubDate>
+    <pubDate>Sat, 19 Dec 2026 12:23:45 +0000</pubDate>
     <language>en-US</language>
     <wp:wxr_version>1.2</wp:wxr_version>
     <wp:base_site_url>https://cozywatch.org</wp:base_site_url>
@@ -7978,7 +7978,7 @@ bash install.sh</code></pre>
     <item>
       <title><![CDATA[Cozywatch Website]]></title>
       <link>https://cozywatch.org/website/</link>
-      <pubDate>Sat, 19 Dec 2026 12:15:08 +0000</pubDate>
+      <pubDate>Sat, 19 Dec 2026 12:23:45 +0000</pubDate>
       <dc:creator>cozywatch-import</dc:creator>
       <guid isPermaLink="false">https://cozywatch.org/?page_id=110</guid>
       <description></description>
@@ -8006,7 +8006,16 @@ bash install.sh</code></pre>
 .st-panel ol{padding-inline-start:1.5rem;margin-block:0}
 .st-panel li+li{margin-block-start:10px}
 .st-panel code{white-space:pre-wrap;overflow-wrap:anywhere}
-.st-panel .cw-xml-message:empty{display:none}
+#get-code #website-export .cw-feature-body{padding:0}
+#website-export .cw-actions{justify-content:center;margin:16px 0}
+#website-export .cw-actions .cw-button{min-width:155px}
+#website-export .cw-actions a:hover{color:var(--cw-gold-light)}
+#website-export .cw-status:empty,#website-export [hidden]{display:none}
+#website-download,#website-xml{scroll-margin-top:185px}
+#website-export .cw-muted{margin-top:16px;font-size:.86rem}
+#website-export textarea.cw-code-source{background:#0b080b;color:var(--cw-text);scroll-margin-top:110px}
+#website-export textarea.cw-code-source:focus{outline:2px solid var(--cw-gold-light);outline-offset:-2px}
+@media(max-width:480px){#website-export .cw-actions .cw-button{flex:1 1 100%;min-width:0}}
 .st-panel .cw-form{padding:0;border:0}
 .st-panel .cw-form :is(input,textarea,select){text-align:start}
 @media(max-width:740px){.cw-entry-content .st-hero{grid-template-columns:minmax(0,1fr);gap:22px;padding:22px 18px}.st-hero .st-copy{max-width:440px;margin-inline:auto}}
@@ -8032,13 +8041,57 @@ bash install.sh</code></pre>
 <!-- /wp:paragraph -->
 
 <!-- wp:html -->
-<a class="cw-button" href="https://codeload.github.com/calanchidiskelos/cozywatch-site/zip/refs/heads/main" download="cozywatch-site-main.zip">Download website</a>
+<a class="cw-button" id="website-download" href="https://cozywatch.org/website/#website-download">Download website ZIP</a>
 <!-- /wp:html -->
 
 <!-- wp:paragraph {"className":"st-meta"} -->
-<p class="st-meta">ZIP · No account required &nbsp;·&nbsp; <a href="#website-setup">Installation guide</a></p>
+<p class="st-meta"><a href="#website-xml">View XML</a> &nbsp;·&nbsp; <a href="#website-setup">Installation guide</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"anchor":"get-code","className":"cw-overwatch-code"} -->
+<div id="get-code" class="wp-block-group cw-overwatch-code">
+<!-- wp:html -->
+<details id="website-export" class="cw-feature st-panel"><summary>Full WordPress XML</summary>
+<div class="cw-feature-body">
+<p id="website-xml">Import all 17 pages as drafts with the WordPress importer. The ZIP contains the same XML file.</p>
+<p class="cw-xml-original"><a href="https://cozywatch.org/website/#website-xml">View the original WordPress XML on Cozywatch</a></p>
+<div class="cw-xml-reader" hidden>
+<div class="cw-actions" hidden>
+<button type="button" class="cw-button" data-copy="xml">Copy full XML</button>
+<a class="cw-button cw-button--secondary" id="cw-website-xml" href="#cw-xml-text" download="cozywatch-pages.xml">Download XML</a>
+</div>
+<p id="cw-xml-help">Click inside the XML, then press <kbd>Ctrl+A</kbd> or <kbd>⌘A</kbd> to select it all.</p>
+<p class="cw-status" role="status" aria-live="polite"></p>
+<pre class="cw-plain-script" style="display:contents"><textarea class="cw-code-source" id="cw-xml-text" readonly wrap="off" spellcheck="false" aria-label="Complete Cozywatch WordPress XML" aria-describedby="cw-xml-help"></textarea></pre>
+</div>
+<p class="cw-muted">Replace the six form placeholders with your own forms. Set up media, styles, templates and navigation separately.</p>
+</div></details>
+<script>
+(function () {
+  const panel = document.getElementById('website-export');
+  const source = panel.querySelector('textarea');
+  if (!source.value) return;
+  const status = panel.querySelector('[role="status"]');
+  const download = panel.querySelector('a[download]');
+  const copy = panel.querySelector('[data-copy="xml"]');
+  download.href = URL.createObjectURL(new Blob([source.value], {type:'application/xml;charset=utf-8'}));
+  panel.querySelector('.cw-actions').hidden = false;
+  copy.addEventListener('click', async function () {
+    try {
+      await navigator.clipboard.writeText(source.value);
+      status.textContent = 'Full XML copied.';
+    } catch {
+      source.focus();
+      source.select();
+      status.textContent = 'The XML is selected. Press Ctrl+C or ⌘C to copy.';
+    }
+  });
+}());
+</script>
+<!-- /wp:html -->
+</div>
 <!-- /wp:group -->
 
 <!-- wp:details {"className":"st-panel","anchor":"website-contents"} -->
@@ -8087,55 +8140,6 @@ bash install.sh</code></pre>
 <!-- /wp:list --></details>
 <!-- /wp:details -->
 
-<!-- wp:details {"className":"st-panel","anchor":"website-export"} -->
-<details class="wp-block-details st-panel" id="website-export"><summary>WordPress export</summary>
-
-<!-- wp:paragraph -->
-<p>Already have a WordPress site? Download the XML on its own to import the 17 pages as drafts. The same file is in the ZIP.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Replace the six form placeholders with your own forms. Set up media, styles, templates and navigation separately.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:html -->
-<p><a id="cw-website-xml" class="cw-button" href="https://raw.githubusercontent.com/calanchidiskelos/cozywatch-site/main/wordpress-com/cozywatch-pages.xml" download="cozywatch-pages.xml">Download WordPress XML</a></p>
-<p class="cw-muted cw-xml-message" role="status" id="cw-xml-status"></p>
-<script>
-(function () {
-  const button = document.getElementById('cw-website-xml');
-  const message = document.getElementById('cw-xml-status');
-  if (!button || !message || !window.fetch) return;
-  button.addEventListener('click', async function (event) {
-    event.preventDefault();
-    if (button.hasAttribute('aria-busy')) return;
-    button.setAttribute('aria-busy', 'true');
-    message.textContent = 'Preparing the XML file…';
-    try {
-      const response = await fetch(button.href, {credentials: 'omit', signal: AbortSignal.timeout(30000)});
-      if (!response.ok) throw new Error('Download unavailable');
-      const text = await response.text();
-      if (!text.includes('xmlns:wp="http://wordpress.org/export/1.2/"')) throw new Error('Unexpected file');
-      const href = URL.createObjectURL(new Blob([text], {type: 'application/xml'}));
-      const link = document.createElement('a');
-      link.href = href;
-      link.download = 'cozywatch-pages.xml';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(function () { URL.revokeObjectURL(href); }, 60000);
-      message.textContent = '';
-    } catch {
-      message.textContent = 'The XML download is unavailable. Download the ZIP above and open the wordpress-com folder for the same file.';
-    } finally {
-      button.removeAttribute('aria-busy');
-    }
-  });
-})();
-</script>
-<!-- /wp:html --></details>
-<!-- /wp:details -->
-
 <!-- wp:details {"className":"st-panel","anchor":"website-license"} -->
 <details class="wp-block-details st-panel" id="website-license"><summary>License and permissions</summary>
 
@@ -8145,14 +8149,6 @@ bash install.sh</code></pre>
 
 <!-- wp:paragraph -->
 <p>The original site code and export tools use the BSD Zero Clause license (0BSD). Third-party materials and the two apps keep their own terms. See <a href="/copyright/">Copyright</a> for details.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details {"className":"st-panel","anchor":"website-source"} -->
-<details class="wp-block-details st-panel" id="website-source"><summary>Source code</summary>
-
-<!-- wp:paragraph -->
-<p>To browse individual files or fork the project, <a href="https://github.com/calanchidiskelos/cozywatch-site" target="_blank" rel="noopener noreferrer">view the source on GitHub<span class="screen-reader-text"> (opens in a new tab)</span></a>. The ZIP above downloads the latest version from the <code>main</code> branch.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
@@ -8166,13 +8162,14 @@ bash install.sh</code></pre>
 <!-- wp:paragraph -->
 <p><strong>Form placeholder</strong> — Website feedback (original ID 13). Replace this paragraph with your own Jetpack form.</p>
 <!-- /wp:paragraph --></details>
-<!-- /wp:details -->]]></content:encoded>
-      <excerpt:encoded><![CDATA[Download the Cozywatch Website ZIP or import the pages as WordPress drafts. Get the editable blocks, templates, styles and setup guide.]]></excerpt:encoded>
+<!-- /wp:details -->
+]]></content:encoded>
+      <excerpt:encoded><![CDATA[Download the Cozywatch website as a ZIP or view, copy and save the complete WordPress XML to import all 17 pages as drafts.]]></excerpt:encoded>
       <wp:post_id>110</wp:post_id>
-      <wp:post_date>2026-12-19 12:15:08</wp:post_date>
-      <wp:post_date_gmt>2026-12-19 12:15:08</wp:post_date_gmt>
-      <wp:post_modified>2026-12-19 12:15:08</wp:post_modified>
-      <wp:post_modified_gmt>2026-12-19 12:15:08</wp:post_modified_gmt>
+      <wp:post_date>2026-12-19 12:23:45</wp:post_date>
+      <wp:post_date_gmt>2026-12-19 12:23:45</wp:post_date_gmt>
+      <wp:post_modified>2026-12-19 12:23:45</wp:post_modified>
+      <wp:post_modified_gmt>2026-12-19 12:23:45</wp:post_modified_gmt>
       <wp:comment_status><![CDATA[closed]]></wp:comment_status>
       <wp:ping_status>closed</wp:ping_status>
       <wp:post_name><![CDATA[website]]></wp:post_name>

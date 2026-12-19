@@ -75,7 +75,18 @@ Use a separate site while you adapt the files. The IDs in the snapshot belong to
 
 ## Maintain the downloads
 
-The [Cozywatch Website page](pages/website.html) links directly to the ZIP of the public `main` branch. Its XML button saves the export from that branch. When making your own copy, update the ZIP, XML and source links to your repository. Regenerate the export after editing the pages. Keep the page counts in the website text and both guides in sync with [site.json](site.json).
+### Publish the website downloads
+
+The [Website template](pages/website.html) links to the original Cozywatch page until you add your own files. To avoid nesting the site inside its own export, only the published page contains the full XML and the final ZIP link. The Workshop-style panel displays the XML as read-only text. Copy and download both use the same text.
+
+1. Update the source pages, page counts and [site metadata](site.json). Run `node wordpress-com/export.mjs`, `node wordpress-com/verify.mjs` and `node wordpress-com/website.mjs --check` from the repository root.
+2. Package only the public source files, including the new XML. For example, after committing your edits, run `git archive --format=zip --prefix=cozywatch-site/ --output=../cozywatch-site.zip HEAD`. Check the archive before publishing it.
+3. Run `node wordpress-com/website.mjs ../cozywatch-site.zip > ../website-live.html` in a UTF-8 shell to embed both files. If you host the ZIP in your own site's media library, pass its direct HTTPS URL instead of a file path. Set the site origin in the manifest first.
+4. Paste the generated blocks into the WordPress code editor for the Website page. Replace the original support form with your own. Test the ZIP and XML downloads and compare the copied text to the XML in the archive. Keep the generated HTML outside the repository. Never paste it into the source template.
+
+Repeat these steps whenever publishing a new snapshot. A repository push alone does not change the files served by WordPress.
+
+### Update Workshop and app files
 
 The public download links work with the blocks and uploaded files. The **Tools → Cozywatch Downloads** dashboard requires the separate private **Cozywatch Downloads 1.0.0** plugin. The plugin manages Cozywatch, Cozychaos and StreamTurn. Without it, you can update the links and release details directly in the page markup.
 
