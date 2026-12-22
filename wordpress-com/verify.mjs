@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const location = file => new URL(file, import.meta.url);
 const read = (file, binary = false) => readFileSync(location(file), binary ? null : 'utf8');
@@ -14,6 +14,14 @@ function verify(read, hash, byteLength, assets) {
   const pages = new Map(site.pages.map(p => [p.path, p]));
   const forms = parse('forms.json');
   const modes = parse('workshop.json');
+  const retiredMode = /cozy[\s_-]*chaos/i;
+  for (const [source, data] of Object.entries({site, forms, modes, assets})) {
+    check(!retiredMode.test(JSON.stringify(data)), 'Retired Workshop mode in ' + source);
+  }
+  for (const directory of ['pages', 'downloads', 'images']) {
+    check(!readdirSync(location(directory)).some(name => retiredMode.test(name)),
+      'Retired Workshop file in ' + directory);
+  }
   const byId = id => site.pages.find(p => p.id === id);
   const label = item => {
     const date = new Date(item.release_date + 'T00:00:00Z');
@@ -56,6 +64,7 @@ function verify(read, hash, byteLength, assets) {
   check(read('additional.css').includes('#get-code textarea.cw-code-source'), 'Missing script layout');
   const menus = templates + '\n' + nav;
   for (const [path, body] of [...bodies, ['/', menus]]) {
+    check(!retiredMode.test(body), 'Retired Workshop reference in ' + path);
     const html = body.replace(/<(textarea|script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
     for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       const href = m[1];
@@ -68,14 +77,19 @@ function verify(read, hash, byteLength, assets) {
       if (anchor) check((target + menus).includes('id="' + anchor + '"'), 'Missing anchor ' + href);
     }
   }
-  check(modes.length === 2 && new Set(modes.map(m => m.page_id)).size === 2, 'Expected both Workshop modes');
+  const hub = bodies.get('/overwatch/') || '';
+  const cards = [...hub.matchAll(/<a\b[^>]*\shref\s*=\s*["']([^"']+)["']/gi)];
+  const modePath = '/overwatch/cozywatch/';
+  check(cards.length === 1 && [modePath, site.origin + modePath].includes(cards[0][1]),
+    'Overwatch must link only to Cozywatch');
+  check(modes.length === 1 && byId(modes[0].page_id)?.path === modePath, 'Expected only the Cozywatch Workshop mode');
   for (const mode of modes) {
     const page = byId(mode.page_id);
     check(page, 'Missing Workshop page for ' + mode.file);
     const body = bodies.get(page.path);
     const media = assets.find(a => a.id === mode.media_id);
     const name = page.slug + '.txt';
-    check(['cozywatch', 'cozychaos'].includes(page.slug) && mode.file === 'downloads/' + name,
+    check(page.slug === 'cozywatch' && mode.file === 'downloads/' + name,
       'Unexpected Workshop path ' + mode.file);
     check(media?.file === mode.file && media.mime_type === 'text/plain' && media.origin === 'repository' &&
       media.sha256 === mode.sha256 && media.bytes === mode.bytes, 'Workshop metadata mismatch for ' + name);

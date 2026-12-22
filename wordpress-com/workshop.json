@@ -2,25 +2,13 @@
   {
     "page_id": 30,
     "code": "SDNEM",
-    "version": "0.8.9",
+    "version": "0.9.0",
     "file": "downloads/cozywatch.txt",
-    "media_id": 95,
+    "media_id": 117,
     "line_endings": "LF",
-    "sha256": "835d5bc1beef3b55a05dd5d4692e22d43a939f6723dea58e19b3102d78ed20f1",
-    "bytes": 328197,
-    "release_date": "2026-12-16",
+    "sha256": "76bc3a94b6614ba5ea37f925d4575c3cb488f365604a1070d16c188e36d96b8e",
+    "bytes": 335004,
+    "release_date": "2026-12-20",
     "form_id": 8
-  },
-  {
-    "page_id": 29,
-    "code": "BT2070",
-    "version": "1.7.6",
-    "file": "downloads/cozychaos.txt",
-    "media_id": 77,
-    "line_endings": "CRLF",
-    "sha256": "58630a497f01483d81dbbb9b4e3a3ae997a8e1d7ed4a2ee8fca918e62941a6d1",
-    "bytes": 56131,
-    "release_date": "2026-12-11",
-    "form_id": 9
   }
 ]

@@ -1,17 +1,13 @@
 <!-- wp:html -->
-<nav id="explore" class="cw-section" aria-label="Overwatch Workshop modes">
+<nav id="explore" class="cw-section" aria-label="Overwatch Workshop">
 <div class="cw-grid cw-overwatch-modes cw-home-destinations">
 <a class="cw-card cw-link-card cw-hub-card" href="/overwatch/cozywatch/"><h2>Cozywatch</h2></a>
-<a class="cw-card cw-link-card cw-hub-card" href="/overwatch/cozychaos/"><h2>Cozychaos</h2></a>
 </div>
 </nav>
 <style>
+#explore .cw-overwatch-modes { grid-template-columns: minmax(0, 1fr); margin-inline: auto; }
 @media (min-width: 601px) {
-  #explore .cw-home-destinations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 801px) {
-  #explore .cw-home-destinations { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  #explore .cw-overwatch-modes > :first-child { grid-column-start: 2; }
+  #explore .cw-overwatch-modes { max-width: 282px; }
 }
 </style>
 <!-- /wp:html -->

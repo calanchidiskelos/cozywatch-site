@@ -1,14 +1,14 @@
 # Cozywatch
 
-This repository contains the WordPress block source for [cozywatch.org](https://cozywatch.org/). The 19 December 2026 snapshot includes all 17 published pages in English, the templates and styles for the **Ipsum** block theme, the main menu, images, two Workshop scripts and the field definitions for five Jetpack forms.
+This repository contains the WordPress block source for [cozywatch.org](https://cozywatch.org/). The 22 December 2026 snapshot includes all 16 published pages in English, the templates and styles for the **Ipsum** block theme, the main menu, images, the Cozywatch Workshop script and the field definitions for four Jetpack forms.
 
 **[Download the site and both apps](https://github.com/calanchidiskelos/cozywatch-site/archive/refs/heads/main.zip)** · **[WordPress XML](wordpress-com/cozywatch-pages.xml)** · **[Setup guide](wordpress-com/README.md)**
 
 ## Copy and customize the site
 
 1. Download and extract the ZIP, clone this repository or make a fork.
-2. To import the 17 pages as drafts, open the WordPress importer on a test site and select `wordpress-com/cozywatch-pages.xml`. For one page, copy its [block markup](wordpress-com/pages/) into the WordPress code editor.
-3. Use the [setup guide](wordpress-com/README.md) to connect media, templates, styles and navigation. Replace the six form placeholders with your own forms. Feedback and Cozywatch Website share one form. Review the links, contact details and privacy text before publishing.
+2. To import the 16 pages as drafts, open the WordPress importer on a test site and select `wordpress-com/cozywatch-pages.xml`. For one page, copy its [block markup](wordpress-com/pages/) into the WordPress code editor.
+3. Use the [setup guide](wordpress-com/README.md) to connect media, templates, styles and navigation. Replace the five form placeholders with your own forms. Feedback and Cozywatch Website share one form. Review the links, contact details and privacy text before publishing.
 
 Both original app ZIPs are in [wordpress-com/downloads/](wordpress-com/downloads/). To host them yourself, upload the two archives intact and update the links on both app pages. Importing the XML alone creates page drafts and leaves the downloads on their original host.
 
@@ -36,12 +36,11 @@ The [home page](https://cozywatch.org/) links to [Overwatch](https://cozywatch.o
 
 | Mode | Version | Release date | Import code | Script |
 | --- | --- | --- | --- | --- |
-| [Cozywatch](https://cozywatch.org/overwatch/cozywatch/) | 0.8.9 | 16 December 2026 | `SDNEM` | [cozywatch.txt](wordpress-com/downloads/cozywatch.txt) |
-| [Cozychaos](https://cozywatch.org/overwatch/cozychaos/) | 1.7.6 | 11 December 2026 | `BT2070` | [cozychaos.txt](wordpress-com/downloads/cozychaos.txt) |
+| [Cozywatch](https://cozywatch.org/overwatch/cozywatch/) | 0.9.0 | 20 December 2026 | `SDNEM` | [cozywatch.txt](wordpress-com/downloads/cozywatch.txt) |
 
-Each page has its own gameplay guide and support form. The `get-code` group contains the import instructions and the **Full Workshop script** panel. The download links point to text files in the WordPress Media Library.
+The Cozywatch page includes a gameplay guide and a support form. The `get-code` group contains the import instructions and the **Full Workshop script** panel. The script download points to a text file in the WordPress Media Library.
 
-The Cozywatch guide includes a [Dark Roulette simulator](https://cozywatch.org/overwatch/cozywatch/#luck-roll) with six possible effects. Cozychaos takes place on Workshop Island, with seven events, six fighters, a central jump pad and the Mega Boss.
+The Cozywatch guide includes a [Dark Roulette simulator](https://cozywatch.org/overwatch/cozywatch/#luck-roll) with six possible effects.
 
 ### Apps and website downloads
 

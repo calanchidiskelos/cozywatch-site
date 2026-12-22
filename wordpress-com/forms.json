@@ -11,43 +11,7 @@
       {
         "name": "Workshop version",
         "type": "hidden",
-        "value": "0.8.9"
-      },
-      {
-        "label": "Player name (optional)",
-        "type": "text",
-        "required": false
-      },
-      {
-        "label": "Severity",
-        "type": "select",
-        "required": true,
-        "options": [
-          "Low — Minor annoyance",
-          "Medium — Affects gameplay",
-          "High — Breaks the mode"
-        ]
-      },
-      {
-        "label": "What happened?",
-        "type": "textarea",
-        "required": true
-      }
-    ]
-  },
-  {
-    "id": 9,
-    "title": "Cozychaos Workshop support",
-    "fields": [
-      {
-        "name": "Workshop mode",
-        "type": "hidden",
-        "value": "Cozychaos"
-      },
-      {
-        "name": "Workshop version",
-        "type": "hidden",
-        "value": "1.7.6"
+        "value": "0.9.0"
       },
       {
         "label": "Player name (optional)",
