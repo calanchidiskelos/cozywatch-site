@@ -1,8 +1,8 @@
 # Export and restore the WordPress.com site
 
-This directory contains the public block source for [Cozywatch](https://cozywatch.org/) as of 22 December 2026. You can copy individual pages, adapt the layout or rebuild the site on a separate WordPress installation.
+This directory contains the public block source for [Cozywatch](https://cozywatch.org/) as of 23 December 2026. You can copy individual pages, adapt the layout or rebuild the site on a separate WordPress installation.
 
-The [site ZIP](https://github.com/calanchidiskelos/cozywatch-site/archive/refs/heads/main.zip) includes the page export, editable WordPress blocks, media, the Workshop script and both desktop app packages. Extract the outer ZIP before importing. WordPress needs the XML file inside it.
+The [site ZIP](https://cozywatch.org/website/#website-download) includes the page export, editable WordPress blocks, media, the Workshop script and both desktop app packages. Extract the outer ZIP before importing. WordPress needs the XML file inside it.
 
 This public snapshot is designed for rebuilding the site. Install WordPress, the theme and plugins separately. The snapshot excludes the database, form responses, private notification settings, user accounts, credentials, DNS records and email configuration.
 
@@ -30,7 +30,7 @@ The optional second command also compares both live WordPress downloads to the s
 
 | App | WordPress download | Bytes |
 | --- | --- | ---: |
-| [StreamTurn](https://cozywatch.org/streamturn/) | `streamturn-1.2.0-linux-x64.zip` | 219,655 |
+| [StreamTurn](https://cozywatch.org/streamturn/) | `streamturn-1.4.0-linux-x64.zip` | 236,135 |
 | [Cozy Music Cleaner](https://cozywatch.org/cozymusiccleaner/) | `CozyMusicCleaner-1.2.1-English.zip` | 15,212,984 |
 
 Keep both archives intact in `downloads/`. To serve them independently, upload each ZIP to your own host and replace the download URL on the corresponding imported page. Keep the filenames and capitalization listed in [`media.json`](media.json). Preserve the app licenses and third-party notices inside each ZIP.
@@ -67,7 +67,7 @@ Use a separate site while you adapt the files. The IDs in the snapshot belong to
 
 | Form | ID | Hidden fields |
 | --- | ---: | --- |
-| Cozywatch support | 8 | `Workshop mode` = Cozywatch, `Workshop version` = 0.9.0 |
+| Cozywatch support | 8 | `Workshop mode` = Cozywatch, `Workshop version` = 1.0.0 |
 | StreamTurn support | 11 | None |
 | Website feedback (Feedback and Cozywatch Website) | 13 | None |
 | Cozy Music Cleaner support | 84 | None |

@@ -11,7 +11,7 @@
       {
         "name": "Workshop version",
         "type": "hidden",
-        "value": "0.9.0"
+        "value": "1.0.0"
       },
       {
         "label": "Player name (optional)",

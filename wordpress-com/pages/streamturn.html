@@ -57,11 +57,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:html -->
-<a class="cw-button" href="https://cozywatch.org/wp-content/uploads/2026/12/streamturn-1.2.0-linux-x64.zip" download="streamturn-1.2.0-linux-x64.zip">Download for Linux</a>
+<a class="cw-button" href="https://cozywatch.org/wp-content/uploads/2026/12/streamturn-1.4.0-linux-x64.zip" download="streamturn-1.4.0-linux-x64.zip">Download for Linux</a>
 <!-- /wp:html -->
 
 <!-- wp:paragraph {"className":"st-meta"} -->
-<p class="st-meta">Version 1.2.0 · 18 December 2026<br>ZIP · 215 KiB &nbsp;·&nbsp; <a href="#install-streamturn">Install guide</a></p>
+<p class="st-meta">Version 1.4.0 · 23 December 2026<br>ZIP · 231 KiB &nbsp;·&nbsp; <a href="#install-streamturn">Install guide</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -76,15 +76,27 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Your favorite channels play first. Turn off Discover to use your lists only.</p>
+<p>Each stream starts with the first live channel on its list. Turn off <strong>Discover streams</strong> to stick to your lists.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Twitch Discover</strong> looks for Twitch Gaming chat badges and emotes you can earn by watching. It skips in-game items and paid offers.</p>
+<p><strong>Twitch Discover</strong> looks for Twitch Gaming chat badges and emotes you’re missing. If no stream offers one, it checks your other enabled Twitch list before picking a random stream.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Kick Discover</strong> prioritizes watch-time Drops you haven’t claimed. If it finds none, it looks for other live streams in your chosen category. If the category is empty, it searches all of Kick.</p>
+<p>If a Twitch content prompt blocks playback for 30 seconds, StreamTurn leaves it unanswered and looks for another stream. Both Twitch slots skip that channel for one hour, even after a restart. Your lists stay intact. Check <strong>Activity</strong> to see when playback resumes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Kick Discover</strong> checks reward labels for unclaimed watch-time Drops in your category. Reaching 100% watch time alone doesn’t mean you’ve claimed a reward. If no Drop qualifies, StreamTurn tries other live channels in the category, then across Kick. You claim rewards yourself on both platforms.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Kick auto-resume</strong> works in <strong>Panel only</strong>. StreamTurn checks the player every 10 seconds. If a video was playing and stays paused for 60 seconds, StreamTurn tries to resume it. After another minute of the same pause, it can reload just that Kick page.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>StreamTurn makes up to three attempts per page and channel in 15 minutes, including reloads. <strong>Activity</strong> confirms recovery once the video starts moving again. For manual pauses on Kick, choose <strong>Visible tabs</strong>. You control pauses on Twitch in both modes. Sign-in requests and site prompts still need your attention.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -97,7 +109,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Install StreamTurn on an Ubuntu VPS with a graphical desktop and you can turn off your own computer. Keep the VPS running with Chrome and the dashboard open. Disconnect from the remote desktop without signing out, and make sure the session stays active.</p>
+<p>Connect to the VPS with a remote desktop client to approve Chrome’s request. Keep Chrome and the dashboard open on the VPS. If your desktop session stays active after you disconnect, you can turn off your own computer. Leave the remote session signed in.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -105,12 +117,12 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Optional alerts</strong> · <a href="#n8n">Set up n8n and Telegram</a> for playback and resource alerts. The monitor also lets you know if Kick finds no streams in two consecutive checks.</p>
+<p><a href="#n8n">Set up optional n8n and Telegram alerts</a> to find out whether playback resumed after a Twitch prompt or Kick couldn’t find a stream in two separate checks.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"className":"st-requires"} -->
-<p class="st-requires"><strong>Requirements</strong> &nbsp; An x86-64 Linux desktop with systemd and Google Chrome. You need your own developer app for each service you connect.</p>
+<p class="st-requires"><strong>Requirements</strong> &nbsp; An x86-64 Ubuntu desktop or a Linux VPS with a graphical desktop, a systemd user session and a current version of Google Chrome. You need your own developer app for each platform you connect.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -122,7 +134,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:code -->
-<pre class="wp-block-code"><code>sha256sum streamturn-1.2.0-linux-x64.zip</code></pre>
+<pre class="wp-block-code"><code>sha256sum streamturn-1.4.0-linux-x64.zip</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph -->
@@ -130,7 +142,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"st-hash"} -->
-<p class="st-hash"><code>fd0d4fd8b1ed723effac2c7d85f2d0586f0cbfc70fb0f3226a4cf89adc350793</code></p>
+<p class="st-hash"><code>4fca43628709bba7e1f3d5952b9d2991ba4c556b0c948dcb1b203d1e8d46e441</code></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -138,13 +150,13 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:code -->
-<pre class="wp-block-code"><code>unzip streamturn-1.2.0-linux-x64.zip
+<pre class="wp-block-code"><code>unzip streamturn-1.4.0-linux-x64.zip
 cd streamturn
 bash install.sh</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph -->
-<p>You need internet access, Bash, curl, unzip, tar, xz and sha256sum. The installer downloads its dependencies, runs checks and sets up a local service. Open <strong>StreamTurn</strong> from Applications or visit <code>http://127.0.0.1:17842/</code> in one Chrome tab.</p>
+<p>You need internet access, Bash, curl, unzip, tar, xz and sha256sum. The installer downloads and verifies Node.js and Playwright Core, runs tests and sets up a user service. Open <strong>StreamTurn</strong> from Applications or visit <code>http://127.0.0.1:17842/</code> in a single Chrome tab.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
@@ -156,27 +168,27 @@ bash install.sh</code></pre>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Twitch</strong> — Register a public application in the <a href="https://dev.twitch.tv/console/apps" target="_blank" rel="noopener noreferrer">Twitch developer console</a>. Enter its client ID in StreamTurn, select <strong>Connect Twitch</strong> and follow the device code instructions.</p>
+<p><strong>Twitch</strong> — Register a public application in the <a href="https://dev.twitch.tv/console/apps" target="_blank" rel="noopener noreferrer">Twitch developer console</a>. Enter its client ID in StreamTurn, select <strong>Connect Twitch</strong> and follow the device code instructions. Keep the code private and check the app name and account before approving. Both Twitch slots share the connection.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Kick</strong> — Create an app in <a href="https://kick.com/settings/developer" target="_blank" rel="noopener noreferrer">Kick developer settings</a>. Enter its client ID and secret only in the local dashboard.</p>
+<p><strong>Kick</strong> — Create an app in <a href="https://kick.com/settings/developer" target="_blank" rel="noopener noreferrer">Kick developer settings</a>. Enter its client ID and secret only in the local dashboard, then click <strong>Connect Kick</strong>. Add a channel or enable Discover and enter the exact category name.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list {"ordered":true} -->
 <ol class="wp-block-list"><!-- wp:list-item -->
-<li>Open <strong>Streams → Manage channels</strong>. Enter your favorite channels first, one per line. Disable unused slots. If no eligible stream offers a missing badge or emote, Twitch Discover tries your other list before choosing a random stream.</li>
+<li>Open <strong>Streams → Manage channels</strong>. Enter one channel name per line, favorite first, without a URL or <code>@</code>. Save your lists and disable unused slots. Twitch Discover is on by default, so an empty list can play a random stream.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>On a trusted, single-user desktop, open <code>chrome://inspect/#remote-debugging</code> and enable remote debugging. This grants an approved app control over the whole Chrome session, including other tabs and saved site data.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li>Choose <strong>Visible tabs</strong> or the experimental <strong>Panel only</strong> mode. Select <strong>Start → Request access</strong>. Approve only the prompt you requested. Keep the dashboard open.</li>
+<li>Choose <strong>Visible tabs</strong> or the experimental <strong>Panel only</strong> mode. Select <strong>Start → Request access</strong>. Approve only the Chrome prompt you just requested, within 85 seconds. Keep the dashboard open.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li>Select <strong>Stop</strong> to disconnect. Turn off remote debugging when you finish.</li>
+<li>Select <strong>Stop</strong> to disconnect. Closing the dashboard or leaving its page also ends the session. Turn off remote debugging when you finish.</li>
 <!-- /wp:list-item --></ol>
 <!-- /wp:list -->
 
 <!-- wp:paragraph -->
-<p>Keep the local dashboard private. Credentials are stored in unencrypted files on your computer. Follow each platform’s rules. Rewards and progress depend on the platform.</p>
+<p>Keep the dashboard private. Never forward its port or expose it through a public proxy. StreamTurn saves credentials and temporary channel exclusions in unencrypted files under <code>~/.local/share/streamturn/</code>. Keep this folder out of support attachments. Follow each platform’s rules. Rewards and progress depend on the platform.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
@@ -184,7 +196,19 @@ bash install.sh</code></pre>
 <details class="wp-block-details st-panel" id="streamturn-n8n-panel"><summary>Optional monitoring with n8n and Telegram</summary>
 
 <!-- wp:paragraph {"anchor":"n8n"} -->
-<p id="n8n">StreamTurn works on its own. If you want alerts, the ZIP includes a tool that creates an n8n workflow. It checks StreamTurn once a minute for playback problems, service interruptions, recoveries, high resource usage and changes in the number of missing Twitch Gaming badges.</p>
+<p id="n8n">The ZIP includes an optional n8n workflow generator. The monitor checks once a minute for playback problems, service interruptions, recoveries, high resource usage and changes in the number of missing Twitch Gaming badges.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The monitor groups consecutive Twitch skips and reports whether video resumed, no other channel was available or the search was still running after three minutes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Three separate checks showing a paused video trigger a pause alert. If Kick Discover finds no live stream in two separate searches, you get a different alert. An empty list with Discover off won’t trigger that alert.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Telegram retries</strong> start if Telegram doesn’t confirm delivery. The monitor keeps checking StreamTurn and tries again after 1, 2, 4 and 8 polling cycles, then every 15 cycles. Each summary explains what happened and whether the problem has cleared. A lost confirmation can cause a repeat alert.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -192,11 +216,15 @@ bash install.sh</code></pre>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
+<p><strong>Updating an existing monitor?</strong> Move the old generated JSON file to a private folder. Generate and import a new workflow to enable the latest alert and retry rules. The new workflow uses a separate data table. Recheck the destination and Telegram credential, then unpublish the old workflow before publishing its replacement.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
 <p>After installing StreamTurn, open a terminal in the extracted <code>streamturn</code> folder. Choose <strong>one</strong> of the following options.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Local monitoring</strong> saves alerts in an n8n data table.</p>
+<p><strong>Local monitoring</strong> saves alerts in an n8n data table without sending messages.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:code -->
@@ -205,6 +233,10 @@ bash install.sh</code></pre>
 
 <!-- wp:paragraph -->
 <p><strong>Private Telegram alerts</strong> also send changes to your chat. Start a private chat with your bot first. Enter only the numeric chat ID when prompted and keep the generated file private.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Both options hide channel names by default. To include public names in alerts and the local table, add <code>--include-channels</code> to the end of the command you choose.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:code -->

@@ -2,13 +2,13 @@
   {
     "page_id": 30,
     "code": "SDNEM",
-    "version": "0.9.0",
+    "version": "1.0.0",
     "file": "downloads/cozywatch.txt",
     "media_id": 117,
     "line_endings": "LF",
     "sha256": "76bc3a94b6614ba5ea37f925d4575c3cb488f365604a1070d16c188e36d96b8e",
     "bytes": 335004,
-    "release_date": "2026-12-20",
+    "release_date": "2026-12-22",
     "form_id": 8
   }
 ]

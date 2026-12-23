@@ -1,8 +1,8 @@
 # Cozywatch
 
-This repository contains the WordPress block source for [cozywatch.org](https://cozywatch.org/). The 22 December 2026 snapshot includes all 16 published pages in English, the templates and styles for the **Ipsum** block theme, the main menu, images, the Cozywatch Workshop script and the field definitions for four Jetpack forms.
+This repository contains the WordPress block source for [cozywatch.org](https://cozywatch.org/). The 23 December 2026 snapshot includes all 16 published pages in English, the templates and styles for the **Ipsum** block theme, the main menu, images, the Cozywatch Workshop script and the field definitions for four Jetpack forms.
 
-**[Download the site and both apps](https://github.com/calanchidiskelos/cozywatch-site/archive/refs/heads/main.zip)** · **[WordPress XML](wordpress-com/cozywatch-pages.xml)** · **[Setup guide](wordpress-com/README.md)**
+**[Download the site and both apps](https://cozywatch.org/website/#website-download)** · **[WordPress XML](wordpress-com/cozywatch-pages.xml)** · **[Setup guide](wordpress-com/README.md)**
 
 ## Copy and customize the site
 
@@ -36,7 +36,7 @@ The [home page](https://cozywatch.org/) links to [Overwatch](https://cozywatch.o
 
 | Mode | Version | Release date | Import code | Script |
 | --- | --- | --- | --- | --- |
-| [Cozywatch](https://cozywatch.org/overwatch/cozywatch/) | 0.9.0 | 20 December 2026 | `SDNEM` | [cozywatch.txt](wordpress-com/downloads/cozywatch.txt) |
+| [Cozywatch](https://cozywatch.org/overwatch/cozywatch/) | 1.0.0 | 22 December 2026 | `SDNEM` | [cozywatch.txt](wordpress-com/downloads/cozywatch.txt) |
 
 The Cozywatch page includes a gameplay guide and a support form. The `get-code` group contains the import instructions and the **Full Workshop script** panel. The script download points to a text file in the WordPress Media Library.
 
@@ -48,7 +48,7 @@ On [Cozywatch Website](https://cozywatch.org/website/) you can download the site
 
 | App | Platform | Website guide |
 | --- | --- | --- |
-| [StreamTurn 1.2.0](https://cozywatch.org/streamturn/) | Linux x86-64 | [StreamTurn blocks](wordpress-com/pages/streamturn.html) |
+| [StreamTurn 1.4.0](https://cozywatch.org/streamturn/) | Linux x86-64 | [StreamTurn blocks](wordpress-com/pages/streamturn.html) |
 | [Cozy Music Cleaner 1.2.1](https://cozywatch.org/cozymusiccleaner/) | 64-bit Windows | [Cozy Music Cleaner blocks](wordpress-com/pages/cozymusiccleaner.html) |
 
 The two desktop apps have dedicated support forms. The old `/chrome-extensions/` page redirects visitors to [App](https://cozywatch.org/app/).
